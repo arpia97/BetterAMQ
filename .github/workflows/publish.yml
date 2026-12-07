@@ -1,0 +1,36 @@
+name: Publish userscript update
+on:
+  push:
+    branches: [main]
+    paths: [BetterAMQ.user.js]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: betteramq-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and publish the current script
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B main origin/main
+            node --check BetterAMQ.user.js
+            python3 .github/prepare_update.py
+            git add BetterAMQ.user.js BetterAMQ.meta.js
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish BetterAMQ userscript update"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
