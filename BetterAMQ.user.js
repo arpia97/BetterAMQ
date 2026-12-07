@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterAMQ
 // @namespace    https://github.com/arpia97/BetterAMQ
-// @version      1.0.0
+// @version      1.0.1
 // @homepageURL  https://github.com/arpia97/BetterAMQ
 // @updateURL    https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.meta.js
 // @downloadURL  https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.user.js
@@ -3773,6 +3773,7 @@ html.amh-playing #gameChatPage > .col-xs-9 {background:var(--paper,#191b22)}
 #quizPage #qpAnswerInputContainer:focus-within {border-color:var(--info);box-shadow:inset 2px 0 var(--info)}
 #quizPage #qpAnswerInput {background:var(--paper);color:var(--ink);border-radius:0;font:15px/1.4 var(--font)}
 #quizPage #qpAnswerInput::placeholder {color:var(--muted)}
+html.amh-playing #quizPage #qpAnswerStateContainerOuter {display:none!important}
 #quizPage #qpAnswerInputContainer .awesomplete > ul {background:var(--surface);border:1px solid var(--line);border-radius:0;color:var(--ink);text-align:start;transition:none}
 #quizPage #qpAnswerInputContainer .awesomplete > ul[hidden] {display:none}
 #quizPage #qpAnswerInputContainer .awesomplete li[aria-selected=true] {background:var(--tab);color:var(--tab-ink)}
@@ -3797,7 +3798,7 @@ html.amh-playing #quizPage:has(#qpVideoContainer):has(#qpAnswerInputContainer #q
 #quizPage .qpStandingItem {border-bottom:1px solid var(--hover);background:var(--paper);color:var(--ink)}
 #quizPage .qpScoreBoardNumber {min-width:2ch;text-align:end;color:var(--info);font:700 16px/30px var(--font);font-variant-numeric:tabular-nums}
 #quizPage .qpTeamStandingItem {background:var(--surface);border-inline-start:2px solid var(--info)}
-#quizPage :is(.qpScoreBoardGroupContainer,.qpMultipleChoiceEntryContainer .qpMultipleChoiceEntryContainerInner) {border-radius:0}
+#quizPage .qpMultipleChoiceEntryContainer .qpMultipleChoiceEntryContainerInner {border-radius:0}
 #quizPage .qpMultipleChoiceEntryContainer {width:50%}
 #quizPage .qpMultipleChoiceEntryContainer .qpMultipleChoiceEntry {box-sizing:border-box;inset-inline:2px;width:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:0;transform:none;box-shadow:none}
 #quizPage .qpMultipleChoiceEntry > * {transform:none}
@@ -3811,6 +3812,56 @@ html:is(.amh-in-room,.amh-playing) #gameChatContainer .amh-game-chat-title {
   box-sizing:border-box;background:var(--surface);border-bottom:1px solid var(--line);color:var(--ink)
 }
 html:is(.amh-in-room,.amh-playing) #gameChatContainer #gcContent {height:calc(100% - 72px)}
+html.amh-playing #gameChatContainer #gcContent.bossMode:has(.amh-boss-panel) {
+  display:flex;flex-direction:column;
+  & > #gcContentInner {flex:1 1 0;min-height:0;height:auto}
+}
+html.amh-playing #gcContent.bossMode #gcBossModeContainer.amh-boss-panel {
+  display:block;flex:0 1 auto;box-sizing:border-box;width:100%;height:auto;max-height:60%;min-height:0;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) var(--paper);
+  border:0;border-top:1px solid var(--line);background:var(--surface);color:var(--ink);font:13px/1.35 var(--font);text-align:left;
+  & #gcBossModeHeader,& .amh-boss-power-source {display:none!important}
+  & .amh-boss-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:var(--accent);color:var(--on-accent)}
+  & .amh-boss-heading h3 {margin:0;font:700 15px/20px var(--font)}
+  & #gcBossModeQueueContainer,& #gcBossModeAbilityCounter {
+    position:static;inset:auto;width:auto;height:auto;margin:0;padding:0;background:transparent;
+    color:inherit;transform:none;box-shadow:none;text-shadow:none;font:600 12px/18px var(--font)
+  }
+  & :is(#gcBossModeQueueContainer,#gcBossModeAbilityCounter,#gcBossModeSongCountContainer)::before {content:none}
+  & .amh-boss-identity {display:flex;align-items:center;gap:12px;margin:0 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  & #gcBossModeAvatarArea {flex:0 0 46px;width:46px;height:58px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-sizing:border-box}
+  & :is(#gcBossModeAvatarOuterContainer,#gcBossModeAvatarInnerContainer,#gcBossModeAvatarContainer) {
+    position:relative;inset:auto;width:100%;height:100%;margin:0;aspect-ratio:auto;box-shadow:none
+  }
+  & .amh-boss-details {flex:1;min-width:0}
+  & :is(#gcBossModeAvatarNameContainer,#gcBossModeAvatarName) {position:static;inset:auto;display:block;width:auto;min-width:0;height:auto;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;background:transparent;transform:none;font:700 17px/22px var(--font)!important}
+  & .amh-boss-stats {display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:5px;color:var(--muted);font:12px/18px var(--font)}
+  & .qpLiftContainer {position:static;inset:auto;display:inline-flex;justify-content:flex-start;align-items:center;gap:2px;clip-path:none;width:auto;height:auto}
+  & .qpLife {position:static;float:none;display:block;width:14px;height:18px;aspect-ratio:auto;background:transparent;transform:none;box-shadow:none}
+  & .qpLife > * {display:none}
+  & .qpLife::before {content:"♡";display:block;color:var(--muted);font:16px/18px "Segoe UI Symbol",sans-serif}
+  & .qpLife.active::before {content:"♥";color:light-dark(#ac3458,#f296ac)}
+  & #gcBossModeSongCountContainerOuter {position:static;width:auto;height:auto;overflow:visible;margin-inline-start:auto}
+  & #gcBossModeSongCountContainer {display:flex;align-items:center;gap:4px;width:auto;padding:1px 5px;margin:0;background:var(--paper);color:var(--ink);
+    border:1px solid var(--line);transform:none;box-shadow:none;font:600 12px/16px var(--font)}
+  & #gcBossModeSongCountContainer::before {content:"Song";position:static;background:none;color:var(--muted)}
+  & #gcBossModeSongCountContainer > * {transform:none}
+  & .amh-boss-details .qpAvatarAnswerContainer,& #gcBossModeAvatarResultTextContainer {position:static;inset:auto;height:auto;width:auto;transform:none;box-shadow:none}
+  & .amh-boss-details .qpAvatarAnswerText {font:600 12px/17px var(--font)!important}
+  & .gcBossModeAvatarResultText {font:700 13px/18px var(--font);text-shadow:none!important;color:var(--ink);text-align:left}
+  & #gcBossModeAbilityCounter {padding:7px 12px 4px;color:var(--muted)}
+  & #gcBossModeAbilityCounterNumber {color:var(--ink)}
+  & #gcBossModeAbilityContianer {position:static;inset:auto;transform:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(100px,calc((100% - 10px)/3))),1fr));
+    gap:5px;margin:0;padding:0 12px 10px}
+  & .amh-boss-power {display:grid;place-items:center;min-height:30px;margin:0;padding:4px;box-sizing:border-box;border:1px solid var(--line);
+    border-radius:0;background:var(--paper);box-shadow:none;color:var(--ink);cursor:pointer;font:600 12px/16px var(--font)}
+  & .amh-boss-power[hidden] {display:none}
+  & .amh-boss-power:enabled:hover,& .amh-boss-power:focus-visible {background:var(--hover);border-color:var(--info)}
+  & .amh-boss-power:disabled {color:var(--muted);opacity:.7;cursor:default}
+  & .amh-boss-power.amh-used {text-decoration:line-through}
+  & .amh-boss-power.amh-active {background:var(--accent);color:var(--on-accent);opacity:1}
+}
 .amh-game-chat-title button,html.amh-playing .amh-quiz-chat-toggle {
   box-sizing:border-box;padding:3px 8px;background:var(--paper);color:var(--ink);border:1px solid var(--line);
   border-radius:0;font:600 12px/1.35 var(--font);cursor:pointer
@@ -3914,7 +3965,7 @@ html.amh-playing #quizPage .amh-play-rail {
 }
 html.amh-playing #quizPage .amh-play-rail {left:0;width:var(--play-sidebar);border-right:1px solid var(--line)}
 .amh-play-sidebar-body {
-  flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) min(294px,64%);gap:10px;overflow:clip
+  flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) min(294px,max(64%,calc(100% - 96px)));gap:10px;overflow:clip
 }
 .amh-play-sidebar-body > section {display:flex;flex-direction:column;min-width:0;min-height:0}
 .amh-play-sidebar-body > section > h3 {margin:0;padding:6px 0;border-bottom:1px solid var(--line);font:bold 14px/1.3 var(--font)}
@@ -3937,7 +3988,10 @@ html.amh-playing #quizPage .amh-play-rail :is(#qpStandingContainer,#qpSongInfoCo
 html.amh-playing #quizPage:not(.amh-play-compact):has(.amh-play-scores .qpTeamStandingItem:not(.themed)) {--play-sidebar:clamp(295px,20vw,320px)}
 html.amh-playing #quizPage.amh-play-compact:has(.qpTeamStandingItem:not(.themed)) .amh-play-rail {width:min(295px,92%)}
 .amh-score-team,.amh-score-list,.amh-score-correct {display:none}
-.amh-play-scores:has(.qpTeamStandingItem:not(.themed)) .amh-score-team {display:block;flex:0 0 24px}
+.amh-play-scores {--team-column:30px;--team-rank-gap:8px}
+.amh-play-scores:has(.qpTeamStandingItem:not(.themed)) .amh-score-team {
+  display:block;flex:0 0 var(--team-column);margin-inline-end:calc(var(--team-rank-gap) - 3px)
+}
 .amh-play-scores:has(.qpScoreBoardListNumber:not(.hide,.hidden,[hidden])) .amh-score-list {display:block;flex:0 0 23px}
 .amh-play-scores:has(.qpsPlayerGuessCount:not(.hide,.hidden,[hidden])) .amh-score-correct {display:block;flex:0 0 43px}
 .amh-score-rank {flex:0 0 25px}
@@ -3949,10 +4003,18 @@ html.amh-playing #quizPage .amh-play-scores #qpStandingContainer {flex:1;min-hei
 html.amh-playing #quizPage #qpStandingContainer:has(> #qpStandingItemContainer) > :not(#qpStandingItemContainer) {display:none!important}
 html.amh-playing #quizPage #qpStandingItemContainer {box-sizing:border-box;height:100%;max-height:none!important;padding:0;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 html.amh-playing #quizPage :is(#qpStandingItemContainer,.amh-score-columns) {scrollbar-gutter:stable}
+html.amh-playing #quizPage .amh-standings-fit :is(.amh-score-columns,#qpStandingContainer) {zoom:var(--standings-scale,1)}
+html.amh-playing #quizPage .amh-standings-fit :is(.amh-score-columns,#qpStandingItemContainer) {scrollbar-gutter:auto}
+html.amh-playing #quizPage .amh-standings-fit #qpStandingItemContainer {overflow:hidden!important}
 .amh-score-columns {overflow:hidden;scrollbar-width:thin}
 html.amh-playing #quizPage #qpStandingItemContainer > [class*="ps__scrollbar"],
 html.amh-playing #quizPage #qpStandingTopScroller {display:none!important}
 html.amh-playing #quizPage #qpScoreBoardEntryContainer {margin:0;padding:0}
+/* AMQ uses these overlays as group-selection hit targets. Only the rows should be visible. */
+html.amh-playing #quizPage .amh-play-scores .qpScoreBoardGroupContainer {
+  border:0;border-radius:0;background:transparent;box-shadow:none
+}
+html.amh-playing #quizPage .amh-play-scores .qpScoreBoardGroupNumber {display:none}
 html.amh-playing #quizPage #qpStandingItemContainer .qpStandingItem {
   box-sizing:border-box;height:30px;align-items:center;gap:3px;padding:0 4px;background:var(--paper);border-bottom:1px solid var(--hover);font:600 12px/1 var(--font)
 }
@@ -3970,9 +4032,21 @@ html.amh-playing #quizPage #qpStandingItemContainer .qpScoreBoardListNumber {ord
 html.amh-playing #quizPage #qpStandingItemContainer .qpsPlayerGuessCount {order:2;flex:0 0 43px;text-align:center}
 html.amh-playing #quizPage .amh-play-scores:has(.qpsPlayerGuessCount:not(.hide,.hidden,[hidden])) .qpsPlayerGuessCount:is(.hide,.hidden,[hidden]),
 html.amh-playing #quizPage .amh-play-scores:has(.qpScoreBoardListNumber:not(.hide,.hidden,[hidden])) .qpScoreBoardListNumber:is(.hide,.hidden,[hidden]) {display:block!important;visibility:hidden}
-html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingItem {box-sizing:border-box;border:0;padding-left:27px}
+html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingItem {box-sizing:border-box;border:0;padding:0}
 html.amh-playing #quizPage #qpStandingItemContainer .qpTeamPlayerContainer {padding:0}
-html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingNumber {left:4px;top:50%;width:24px;text-align:center;font:700 11px/18px var(--font);background:var(--tab);color:var(--tab-ink)}
+html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingItem:not(.themed) {
+  display:grid;grid-template-columns:var(--team-column) minmax(0,1fr);column-gap:var(--team-rank-gap);padding-inline-start:4px
+}
+html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingItem:not(.themed) > .qpTeamPlayerContainer {
+  grid-area:1 / 2;min-width:0
+}
+html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingItem:not(.themed) > .qpTeamPlayerContainer > .qpStandingItem {
+  padding-inline-start:0
+}
+html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingNumber {
+  position:relative;grid-area:1 / 1;place-self:center;inset:auto;transform:none;width:24px;text-align:center;
+  font:700 11px/18px var(--font);background:var(--tab);color:var(--tab-ink)
+}
 html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingNumber[data-amh-team] {
   box-sizing:border-box;height:18px;max-width:24px;min-width:0;margin:0;padding:0;
   overflow:hidden;white-space:nowrap;font-size:0;letter-spacing:0;word-spacing:0
@@ -3982,7 +4056,6 @@ html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingNumber[data-a
   content:attr(data-amh-team);position:absolute;inset:0;display:grid;place-items:center;
   font:700 11px/1 var(--font);color:inherit;background:none;transform:none
 }
-html.amh-playing #quizPage .amh-play-scores:not(:has(.qpTeamStandingItem:not(.themed))) .qpTeamStandingItem {padding-left:0!important}
 .amh-hearts:not([hidden]) {display:inline-flex;flex:none;align-items:center;justify-content:center;gap:1px;white-space:nowrap}
 .amh-hearts i {position:relative;display:block;width:10px;height:14px;text-align:center;color:var(--muted);font:normal 13px/14px "Segoe UI Symbol",Arial,sans-serif}
 .amh-hearts i::before {content:"♡"}
@@ -4174,7 +4247,18 @@ html.amh-playing #quizPage.amh-play-roster {
     background:var(--paper);border:1px solid var(--line);border-radius:0;box-shadow:none;container-type:size
   }
   & #qpAvatarRowAvatarContainer > .amh-roster-group.hide {display:block!important}
+  & #qpAvatarRowAvatarContainer > .qpAvatarContainerOuter.amh-current-player {
+    border-color:var(--info);outline:2px solid var(--info);outline-offset:-2px
+  }
+  & #qpAvatarRowAvatarContainer.amh-gameplay-roster-scroll {
+    grid-template-rows:repeat(var(--roster-rows),112px);overflow-x:hidden;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:var(--line) var(--paper)
+  }
   & #qpAvatarRowAvatarContainer.amh-lives-teams {grid-template-rows:var(--team-tracks);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  & #qpAvatarRowAvatarContainer.amh-lives-teams > :is(.amh-team-lives,.qpAvatarContainerOuter) {
+    position:relative;justify-self:start;left:calc((100% + 4px) * var(--team-start));
+    width:calc((100% + 4px) * var(--team-span) - 4px)!important
+  }
   & .amh-lives-teams :is(.amh-player-lives,.amh-play-team) {display:none!important}
   & .amh-team-lives {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;padding:0 5px;border:1px solid var(--line);border-left:3px solid hsl(var(--team-hue) 48% 55%);background:var(--surface);color:var(--ink);font:700 12px/1 var(--font)}
   & .qpAvatarContainer {position:absolute;inset:0;width:100%;height:100%;margin:0}
@@ -4230,8 +4314,6 @@ html.amh-playing #quizPage.amh-play-roster {
   & .amh-player-details :is(span:not(.amh-player-time),button):empty {display:none}
   & .qpScoreBoardEntry {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
   & .qpScoreBoardEntry > p {font:600 12px/1.3 var(--font)!important;text-shadow:none}
-  & .qpScoreBoardGroupContainer {border:1px solid var(--line);background:transparent;box-shadow:none}
-  & .qpScoreBoardGroupContainer.active {border-color:var(--accent)}
   & .qpTeamStandingItem::before {content:none}
   & .qpTeamStandingNumber {font:700 12px/18px var(--font);background:var(--tab);color:var(--tab-ink);text-align:center;text-shadow:none}
   & .qpVoteSkipGlowContainer {display:none}
@@ -12693,10 +12775,66 @@ function bindCustomLists(popup) {
         });
         return reset;
     }
+    function setupBossPanel(panel) {
+        if (!panel || panel.classList.contains("amh-boss-panel")) return;
+        const find=id=>panel.querySelector("#gcBossMode"+id);
+        const portrait=find("AvatarArea"), name=find("AvatarNameContainer"), powers=find("AbilityContianer");
+        if (!portrait || !name || !powers) return;
+        panel.classList.add("amh-boss-panel");
+        const header=document.createElement("header"), identity=document.createElement("div"), details=document.createElement("div");
+        header.className="amh-boss-heading";identity.className="amh-boss-identity";details.className="amh-boss-details";
+        header.innerHTML='<h3>Boss Fight</h3>';
+        const queue=find("QueueContainer"), song=find("SongCountContainerOuter"), counter=find("AbilityCounter");
+        if (queue) header.append(queue);
+        const life=panel.querySelector(".qpLiftContainer");
+        details.append(name);
+        const stats=document.createElement("div");stats.className="amh-boss-stats";
+        if (life) {
+            const label=document.createElement("span");label.textContent="Lives";
+            stats.append(label,life);life.setAttribute("role","img");
+            const refreshLives=()=>{
+                const available=life.querySelectorAll(".qpLife:not(.hide,.hidden,[hidden])");
+                const remaining=Array.from(available).filter(el=>el.classList.contains("active")).length;
+                life.setAttribute("aria-label",remaining+" of "+available.length+" lives remaining");
+            };
+            new MutationObserver(refreshLives).observe(life,{subtree:true,childList:true,attributes:true,attributeFilter:["class","hidden"]});
+            refreshLives();
+        }
+        if (song) stats.append(song);
+        details.append(stats);
+        const answer=portrait.querySelector(".qpAvatarAnswerContainer"), result=find("AvatarResultTextContainer");
+        if (answer) details.append(answer);
+        if (result) details.append(result);
+        identity.append(portrait,details);
+        panel.prepend(header,identity);
+        if (counter) panel.append(counter);
+        panel.append(powers);
+        for (const source of powers.querySelectorAll(".gcBossModeAbility")) {
+            const button=document.createElement("button");button.type="button";button.className="amh-boss-power";
+            source.classList.add("amh-boss-power-source");source.after(button);
+            function syncButton() {
+                button.textContent=source.textContent.trim();
+                button.hidden=source.matches(".hide,.hidden,[hidden]");
+                button.disabled=source.matches(".inactive,.disabled,.used,[disabled],[aria-disabled=true]");
+                button.classList.toggle("amh-used",source.classList.contains("used"));
+                button.classList.toggle("amh-active",source.classList.contains("active"));
+            }
+            button.onclick=()=>{syncButton();if (!button.disabled && !button.hidden) source.click()};
+            new MutationObserver(syncButton).observe(source,{subtree:true,childList:true,characterData:true,attributes:true,
+                attributeFilter:["class","disabled","aria-disabled","hidden"]});
+            syncButton();
+        }
+    }
     function setupQuizGame() {
         const page=document.getElementById("quizPage"), shell=page?.closest("#gameChatPage");
         if (!shell || page.dataset.amhQuizBound) return;
         page.dataset.amhQuizBound="1";
+        const chatBody=document.getElementById("gcContent");
+        if (chatBody) {
+            const bindBoss=()=>setupBossPanel(chatBody.querySelector("#gcBossModeContainer"));
+            new MutationObserver(bindBoss).observe(chatBody,{childList:true,attributes:true,attributeFilter:["class"]});
+            bindBoss();
+        }
         // Gameplay can mount the corner controls directly on the page, without a menu bar.
         const bar=page.querySelector(".topMenuBar") || document.createElement("header");
         if (!bar.parentNode) {bar.className="topMenuBar amh-quiz-toolbar";page.prepend(bar)}
@@ -12950,7 +13088,20 @@ function bindCustomLists(popup) {
             }
         }
         const scores=page.querySelector("#qpScoreBoardEntryContainer");
+        const standingsPanel=sidebar.querySelector(".amh-play-scores");
+        let standingCount=0;
+        function fitStandings() {
+            const short=standingCount>0 && standingCount<=8;
+            standingsPanel.classList.toggle("amh-standings-fit",short);
+            // Preserve AMQ's 30px rank offsets, even in a short landscape viewport.
+            const available=standingsPanel.clientHeight-standingsPanel.firstElementChild.offsetHeight;
+            const scale=short && available>0 ? Math.min(1,available/(22+30*standingCount)) : 1;
+            standingsPanel.style.setProperty("--standings-scale",String(scale));
+        }
+        new ResizeObserver(fitStandings).observe(standingsPanel);
         function refreshScoreLabel() {
+            const count=scores?.querySelectorAll(".qpStandingItem").length ?? 0;
+            if (count!==standingCount) {standingCount=count;fitStandings()}
             const game=typeof quiz==="undefined" ? null : quiz;
             const scoreType=game?.scoreboard?.scoreType ?? game?.quizSettings?.scoreType;
             const lives=scoreType===(game?.SCORE_TYPE_IDS?.LIVES ?? 4),label=lives ? "Lives" : "Points";
@@ -13182,19 +13333,41 @@ function bindCustomLists(popup) {
         }
         let rosterFrame=0;
         const teamHeaders=new Map();
-        function groupLivesTeams(teams,width) {
+        function groupLivesTeams(teams,width,scrolling) {
             const ordered=Array.from(teams).sort(([a],[b])=>a-b);
             for (const [id,header] of teamHeaders) if (!teams.has(id)) {header.remove();teamHeaders.delete(id)}
             if (!ordered.length) return null;
-            const across=Math.min(ordered.length,Math.max(1,Math.floor(width/205)));
-            const lanes=Math.min(Math.max(...ordered.map(([,members])=>members.length)),Math.max(1,Math.floor(width/across/185)));
+            const capacity=Math.min(scrolling ? 4 : Infinity,Math.max(1,Math.floor((width+4)/189)));
+            // Pack whole teams into reading order. A team larger than a row gets its own band.
+            const bands=[];
+            for (const entry of ordered) {
+                let band=bands.at(-1);
+                if (!band || band.count+entry[1].length>capacity) {
+                    band={entries:[],count:0};bands.push(band);
+                }
+                band.entries.push(entry);band.count+=entry[1].length;
+            }
+            // Balance adjacent bands when a short final band could share the preceding workload.
+            for (let i=bands.length-1;i>0;i--) {
+                const left=bands[i-1],right=bands[i];
+                while (left.entries.length>1) {
+                    const last=left.entries.at(-1),size=last[1].length;
+                    if (right.count+size>capacity || left.count-right.count<=size) break;
+                    right.entries.unshift(left.entries.pop());left.count-=size;right.count+=size;
+                }
+            }
+            function place(node,row,start,span,total) {
+                node.style.gridArea=row+" / 1";
+                node.style.setProperty("--team-start",String(start/total));
+                node.style.setProperty("--team-span",String(span/total));
+            }
             const tracks=[];
             let playerRows=0;
-            for (let start=0;start<ordered.length;start+=across) {
-                const band=ordered.slice(start,start+across),headerRow=tracks.length+1;
-                const depth=Math.ceil(Math.max(...band.map(([,members])=>members.length))/lanes);
-                tracks.push("22px",...Array(depth).fill("minmax(60px,1fr)"));playerRows+=depth;
-                band.forEach(([id,members],index)=>{
+            for (const band of bands) {
+                const headerRow=tracks.length+1,depth=Math.ceil(band.count/capacity);
+                tracks.push("22px",...Array(depth).fill(scrolling ? "112px" : "minmax(60px,1fr)"));playerRows+=depth;
+                let start=0;
+                for (const [id,members] of band.entries) {
                     let header=teamHeaders.get(id);
                     if (!header) {
                         header=document.createElement("div");header.className="amh-team-lives";
@@ -13202,11 +13375,17 @@ function bindCustomLists(popup) {
                         header.style.setProperty("--team-hue",String((218+(id-1)*137.508)%360));teamHeaders.set(id,header);
                     }
                     if (header.parentElement!==roster) roster.append(header);
-                    const col=index*lanes+1;
-                    header.style.gridArea=headerRow+" / "+col+" / span 1 / span "+lanes;
+                    place(header,headerRow,start,members.length,band.count);
                     const reported=[];
+                    let memberRow=0,firstInRow=0;
                     for (const [i,{slot,player}] of members.entries()) {
-                        slot.style.gridArea=(headerRow+1+Math.floor(i/lanes))+" / "+(col+i%lanes);
+                        if (depth===1) place(slot,headerRow+1,start+i,1,band.count);
+                        else {
+                            // Evenly distribute a large team's players over its rows.
+                            const inRow=Math.ceil((members.length-firstInRow)/(depth-memberRow));
+                            place(slot,headerRow+1+memberRow,i-firstInRow,1,inRow);
+                            if (i+1===firstInRow+inRow) {firstInRow=i+1;memberRow++}
+                        }
                         const controller=player?.avatarSlot?.lifeCounterController;
                         if (Number.isFinite(controller?.currentLives)) reported.push(controller.currentLives);
                         else {
@@ -13217,9 +13396,10 @@ function bindCustomLists(popup) {
                     const low=Math.min(...reported),high=Math.max(...reported);
                     header.lastChild.hidden=!reported.length;
                     if (reported.length) drawHearts(header.lastChild,low,high);
-                });
+                    start+=members.length;
+                }
             }
-            return {cols:across*lanes,tracks:tracks.join(" "),rows:playerRows,bands:Math.ceil(ordered.length/across)};
+            return {cols:1,tracks:tracks.join(" "),rows:playerRows,bands:bands.length};
         }
         function scheduleRoster() {
             if (active && roster && !rosterFrame) rosterFrame=requestAnimationFrame(fitRoster);
@@ -13240,6 +13420,8 @@ function bindCustomLists(popup) {
                 // AMQ parks other scoreboard groups with .hide. Departed slots can also be hidden.
                 const parked=!!player && grouped.has(String(player.gamePlayerId));
                 slot.classList.toggle("amh-roster-group",parked);
+                slot.classList.toggle("amh-current-player",!game?.isSpectator && game?.ownGamePlayerId!=null &&
+                    player?.gamePlayerId!=null && String(player.gamePlayerId)===String(game.ownGamePlayerId));
                 if (!parked && slot.classList.contains("hide")) continue;
                 count++;
                 setRosterPortrait(slot,player);
@@ -13265,7 +13447,9 @@ function bindCustomLists(popup) {
                 } else if (badge.textContent) {delete badge.dataset.team;badge.textContent="";badge.removeAttribute("aria-label")}
             }
             page.classList.toggle("amh-play-roster",count>0);
-            const width=Math.max(1,roster.clientWidth),layout=groupLivesTeams(teams,width);
+            const scrolling=count>16;
+            roster.classList.toggle("amh-gameplay-roster-scroll",scrolling);
+            const width=Math.max(1,roster.clientWidth),layout=groupLivesTeams(teams,width,scrolling);
             roster.classList.toggle("amh-lives-teams",!!layout);
             if (layout) roster.style.setProperty("--team-tracks",layout.tracks);
             if (!count) return;
@@ -13275,10 +13459,14 @@ function bindCustomLists(popup) {
             const bottom=Math.min(innerHeight,bounds.bottom,dockOverlaps ? dock.top : Infinity)-6;
             const top=video ? video.getBoundingClientRect().top-stageOffset : bounds.top+90;
             const usable=Math.max(90,bottom-top-78);
-            const minRows=Math.ceil(count/Math.max(1,Math.floor((width+4)/207)));
-            const rowCount=layout?.rows ?? Math.min(minRows,Math.max(1,Math.floor(usable*.74/59)));
+            const fittingCols=Math.max(1,Math.floor((width+4)/207));
+            const minRows=Math.ceil(count/fittingCols);
+            const rowCount=layout?.rows ?? (scrolling ? Math.ceil(count/Math.min(4,fittingCols)) :
+                Math.min(minRows,Math.max(1,Math.floor(usable*.74/59))));
             const cols=layout?.cols ?? Math.ceil(count/rowCount);
-            const height=Math.floor(Math.min(usable*.74,rowCount*112+(rowCount-1)*4+(layout?.bands ?? 0)*26));
+            const visibleRows=scrolling ? Math.min(4,rowCount) : rowCount;
+            const visibleBands=Math.min(layout?.bands ?? 0,visibleRows);
+            const height=Math.floor(Math.min(usable*.74,visibleRows*112+(visibleRows-1)*4+visibleBands*26));
             for (const [key,val] of Object.entries({
                 "--roster-cols":String(cols),"--roster-rows":String(rowCount),
                 "--roster-bottom":(Math.max(0,bounds.bottom-bottom))+"px","--roster-height":height+"px",
