@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterAMQ
 // @namespace    https://github.com/arpia97/BetterAMQ
-// @version      1.0.1
+// @version      1.0.2
 // @homepageURL  https://github.com/arpia97/BetterAMQ
 // @updateURL    https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.meta.js
 // @downloadURL  https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.user.js
@@ -46,24 +46,25 @@ html:has(#amh-home) :is(select, .dropdown-menu, .dropdown-menu > li > a, .ui-men
 #amh-select-menu :is([aria-disabled="true"],.amh-option-group) {color:var(--muted);cursor:default}
 :is(#amh-home, #amh-return, #settingModal, #leaderboardModal, .amh-history-window, .amh-history-menu, .amh-list-picker),
 #quizPage, html.amh-playing #qpReturnLobbyVoteContainer, html:is(.amh-playing,.amh-in-room) #gameChatContainer, #amh-quests, #roomBrowserPage, #lobbyPage, .amh-profile-editor,
-:is(.swal2-popup, .modal, .floatingWindow, .customWindow, .popover, .context-menu-list),
+:is(#storeWindow,#avatarWindow,#battleRoyalPage,#nexusTutorialWindow),
+:is(.swal2-popup, .modal, .floatingWindow, .customWindow, .popover, .context-menu-list, .nexusMapWindow, .popoutMessage),
 #mhHostModal.amh-solo,#gcEmojiPickerContainer,
 :is(#expandLibraryPage, #customQuizCreatorPage, #cqcSaveModal, #customQuizSelectorWindow, #amqdleModal, #amqdlePage, #amqdleSetupModal, #quizOfTheDayModal, #rankedModeSelector, #rankedDescriptionModal, #chatContainer.amh-chat-dock),
 html:is(.amh-active,.amh-in-room,.amh-browsing) :is(#playerProfileLayer, .context-menu-list:has(> .cmSocialOnline)) {
-  --paper: #efeee8;
-  --shadow: #333532;
-  --info: #283d9a;
+  --paper: var(--amh-design-paper,var(--amh-paint-home-and-settings-efeee8,#efeee8));
+  --shadow: var(--amh-design-shadow,var(--amh-paint-home-and-settings-333532,#333532));
+  --info: var(--amh-design-info,var(--amh-paint-home-and-settings-283d9a,#283d9a));
   color-scheme: light;
-  --surface: #fffef8;
-  --ink: #202222;
-  --muted: #535652;
-  --line: #313531;
-  --accent: #283d9a;
-  --on-accent: #fffdf4;
-  --hover: #d9dddf;
-  --dock: var(--surface);
-  --tab: #d7ddff;
-  --tab-ink: #182968;
+  --surface: var(--amh-design-surface,var(--amh-paint-home-and-settings-fffef8,#fffef8));
+  --ink: var(--amh-design-ink,var(--amh-paint-home-and-settings-202222,#202222));
+  --muted: var(--amh-design-muted,var(--amh-paint-home-and-settings-535652,#535652));
+  --line: var(--amh-design-line,var(--amh-paint-home-and-settings-313531,#313531));
+  --accent: var(--amh-design-accent,var(--amh-paint-home-and-settings-283d9a,#283d9a));
+  --on-accent: var(--amh-design-on-accent,var(--amh-paint-home-and-settings-fffdf4,#fffdf4));
+  --hover: var(--amh-design-hover,var(--amh-paint-home-and-settings-d9dddf,#d9dddf));
+  --dock: var(--amh-design-dock,var(--surface));
+  --tab: var(--amh-design-tab,var(--amh-paint-home-and-settings-d7ddff,#d7ddff));
+  --tab-ink: var(--amh-design-tab-ink,var(--amh-paint-home-and-settings-182968,#182968));
   --font: Consolas, "Liberation Mono", monospace;
   font: 15px/1.45 var(--font);
   color: var(--ink);
@@ -72,26 +73,27 @@ html:is(.amh-active,.amh-in-room,.amh-browsing) :is(#playerProfileLayer, .contex
 }
 /* The two appearances share the same typography and window geometry. */
 :is(#amh-home, #amh-return)[data-mode="dark"],
-html:has(#amh-home[data-mode="dark"]) :is(.swal2-popup, .modal, .floatingWindow, .customWindow, .popover, .context-menu-list),
+html:has(#amh-home[data-mode="dark"]) :is(.swal2-popup, .modal, .floatingWindow, .customWindow, .popover, .context-menu-list, .nexusMapWindow, .popoutMessage),
 html:has(#amh-home[data-mode="dark"]) #quizPage, html.amh-playing:has(#amh-home[data-mode="dark"]) #qpReturnLobbyVoteContainer,
 html:is(.amh-playing,.amh-in-room):has(#amh-home[data-mode="dark"]) #gameChatContainer,
 html:has(#amh-home[data-mode="dark"]) :is(#amh-quests,#roomBrowserPage,#lobbyPage,.amh-profile-editor),
+html:has(#amh-home[data-mode="dark"]) :is(#storeWindow,#avatarWindow,#battleRoyalPage,#nexusTutorialWindow),
 html:has(#amh-home[data-mode="dark"]) :is(#mhHostModal.amh-solo,#gcEmojiPickerContainer),
 html:has(#amh-home[data-mode="dark"]) :is(#settingModal,#leaderboardModal,.amh-history-window,.amh-history-menu,.amh-list-picker),
 html:has(#amh-home[data-mode="dark"]) :is(#expandLibraryPage, #customQuizCreatorPage, #cqcSaveModal, #customQuizSelectorWindow, #amqdleModal, #amqdlePage, #amqdleSetupModal, #quizOfTheDayModal, #rankedModeSelector, #rankedDescriptionModal, #chatContainer.amh-chat-dock),
 html:is(.amh-active,.amh-in-room,.amh-browsing):has(#amh-home[data-mode="dark"]) :is(#playerProfileLayer, .context-menu-list:has(> .cmSocialOnline)) {
-  --paper: #191b22;
-  --surface: #262933;
-  --ink: #f2f1ec;
-  --muted: #c2c2c6;
-  --line: #747680;
-  --accent: #435cae;
-  --hover: #343a4c;
-  --dock: #20232c;
-  --tab: #40559d;
-  --tab-ink: #ffffff;
-  --shadow: #08090d;
-  --info: #c1ccff;
+  --paper: var(--amh-design-paper,var(--amh-paint-home-and-settings-191b22,#191b22));
+  --surface: var(--amh-design-surface,var(--amh-paint-home-and-settings-262933,#262933));
+  --ink: var(--amh-design-ink,var(--amh-paint-home-and-settings-f2f1ec,#f2f1ec));
+  --muted: var(--amh-design-muted,var(--amh-paint-home-and-settings-c2c2c6,#c2c2c6));
+  --line: var(--amh-design-line,var(--amh-paint-home-and-settings-747680,#747680));
+  --accent: var(--amh-design-accent,var(--amh-paint-home-and-settings-435cae,#435cae));
+  --hover: var(--amh-design-hover,var(--amh-paint-home-and-settings-343a4c,#343a4c));
+  --dock: var(--amh-design-dock,var(--amh-paint-home-and-settings-20232c,#20232c));
+  --tab: var(--amh-design-tab,var(--amh-paint-home-and-settings-40559d,#40559d));
+  --tab-ink: var(--amh-design-tab-ink,var(--amh-paint-home-and-settings-ffffff,#ffffff));
+  --shadow: var(--amh-design-shadow,var(--amh-paint-home-and-settings-08090d,#08090d));
+  --info: var(--amh-design-info,var(--amh-paint-home-and-settings-c1ccff,#c1ccff));
   color-scheme: dark;
 }
 /* Keep number entry and keyboard stepping, with no browser spinner in AMQ text fields. */
@@ -168,7 +170,7 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 #amh-home .amh-layout {display: grid; grid-template-columns: minmax(244px,1fr) minmax(276px,1.65fr) minmax(194px,.82fr); gap: clamp(16px,2.7vw,42px); align-items: start}
 #amh-home .amh-stack {display: grid; gap: 18px; min-width: 0}
 #amh-home .amh-card {min-width: 0; background: var(--surface); border: 1px solid var(--line)}
-#amh-home .amh-profile {display: flex; align-items: center; text-align: left; gap: 13px; width: 100%; padding: 16px; background: var(--surface)}
+#amh-home button.amh-profile {display: flex; align-items: center; text-align: left; gap: 13px; width: 100%; padding: 16px; background: var(--surface)}
 #amh-home .amh-profile:hover, #amh-home .amh-link:hover {background: var(--hover)}
 #amh-home .amh-avatar {position: relative; display: grid; place-items: center; width: 46px; height: 46px; flex: none; overflow: hidden; background: var(--hover)}
 #amh-home .amh-avatar img {position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain}
@@ -179,16 +181,16 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 #amh-home .amh-level {font-size: 13px; color: var(--muted)}
 #amh-home h2 {margin: 0; padding: 13px 16px; color: var(--ink); font: 650 16px/1.3 var(--font); text-shadow: none}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) .amh-dock {position: relative; height: clamp(255px,48vh,550px); min-width: 0; color-scheme: inherit}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) .amh-dock > #socialTab {position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; transform: none !important; transition: none !important; box-shadow: none; overflow: hidden; background: var(--dock); color: #ecf1f0; text-align: left}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) .amh-dock > #socialTab {position: relative !important; inset: auto !important; width: 100% !important; height: 100% !important; min-width: 0 !important; max-width: none !important; margin: 0 !important; transform: none !important; transition: none !important; box-shadow: none; overflow: hidden; background: var(--dock); color: var(--amh-paint-home-and-settings-ecf1f0,#ecf1f0); text-align: left}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusResizeHandle {display: none}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #friendlist {scrollbar-color: #778787 var(--dock); scrollbar-width: thin}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #friendlist::-webkit-scrollbar-thumb {border-radius: 0; background: #778787}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #friendlist {scrollbar-color: var(--amh-paint-home-and-settings-778787,#778787) var(--dock); scrollbar-width: thin}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #friendlist::-webkit-scrollbar-thumb {border-radius: 0; background: var(--amh-paint-home-and-settings-778787,#778787)}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #friendlist::-webkit-scrollbar-track {border-radius: 0; background: var(--dock)}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab :is(.amqFriendPlusSearchWrap,.amqFriendPlusAllUsersSearchWrap) {background: transparent; padding: 3px 5px; border: 1px solid #576065; box-shadow: none}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab :is(.amqFriendPlusSearchInput,.amqFriendPlusAllUsersSearchInput) {background: transparent; color: #e4e9ea; box-shadow: none; font-family: var(--font); font-weight: 400; letter-spacing: normal}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab input::placeholder {text-transform: none; letter-spacing: normal; color: #a6b2b4}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab :is(.amqFriendPlusSearchWrap,.amqFriendPlusAllUsersSearchWrap) {background: transparent; padding: 3px 5px; border: 1px solid var(--amh-paint-home-and-settings-576065,#576065); box-shadow: none}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab :is(.amqFriendPlusSearchInput,.amqFriendPlusAllUsersSearchInput) {background: transparent; color: var(--amh-paint-home-and-settings-e4e9ea,#e4e9ea); box-shadow: none; font-family: var(--font); font-weight: 400; letter-spacing: normal}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab input::placeholder {text-transform: none; letter-spacing: normal; color: var(--amh-paint-home-and-settings-a6b2b4,#a6b2b4)}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusAvatarWrap {width: 39px; height: 39px; flex-basis: 39px}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusRow {min-height: 60px; background: transparent !important; box-shadow: none !important; border-bottom: 1px solid #3a4347}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusRow {min-height: 60px; background: transparent !important; box-shadow: none !important; border-bottom: 1px solid var(--amh-paint-home-and-settings-3a4347,#3a4347)}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusMeta {min-height: 44px; justify-content: center}
 #amh-home .amh-modes {display: grid}
 #amh-home .amh-mode {position: relative; display: flex; align-items: center; gap: 16px; min-height: clamp(48px,8vh,84px); padding: 8px 16px; text-align: left; font-size: clamp(18px,1.65vw,26px); font-weight: 600; border: 0; border-top: 1px solid var(--line)}
@@ -204,14 +206,14 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 #amh-home .amh-server button {margin-left:auto;padding:3px 9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}
 #amh-home .amh-server button:hover {background:var(--hover)}
 #amh-home [data-quality] {--health:var(--muted)}
-#amh-home [data-quality="Good"] {--health:#206438}
-#amh-home [data-quality="Okay"] {--health:#795b00}
-#amh-home [data-quality="Poor"] {--health:#9d4915}
-#amh-home :is([data-quality="Bad"],[data-quality="Offline"]) {--health:#a32e3f}
-#amh-home[data-mode="dark"] [data-quality="Good"] {--health:#86d5a0}
-#amh-home[data-mode="dark"] [data-quality="Okay"] {--health:#eed178}
-#amh-home[data-mode="dark"] [data-quality="Poor"] {--health:#ffa66c}
-#amh-home[data-mode="dark"] :is([data-quality="Bad"],[data-quality="Offline"]) {--health:#ff929d}
+#amh-home [data-quality="Good"] {--health:var(--amh-paint-home-and-settings-206438,#206438)}
+#amh-home [data-quality="Okay"] {--health:var(--amh-paint-home-and-settings-795b00,#795b00)}
+#amh-home [data-quality="Poor"] {--health:var(--amh-paint-home-and-settings-9d4915,#9d4915)}
+#amh-home :is([data-quality="Bad"],[data-quality="Offline"]) {--health:var(--amh-paint-home-and-settings-a32e3f,#a32e3f)}
+#amh-home[data-mode="dark"] [data-quality="Good"] {--health:var(--amh-paint-home-and-settings-86d5a0,#86d5a0)}
+#amh-home[data-mode="dark"] [data-quality="Okay"] {--health:var(--amh-paint-home-and-settings-eed178,#eed178)}
+#amh-home[data-mode="dark"] [data-quality="Poor"] {--health:var(--amh-paint-home-and-settings-ffa66c,#ffa66c)}
+#amh-home[data-mode="dark"] :is([data-quality="Bad"],[data-quality="Offline"]) {--health:var(--amh-paint-home-and-settings-ff929d,#ff929d)}
 #amh-home .amh-quality,#amh-video-servers .amh-regions button span:last-child {color:var(--health)}
 #amh-video-servers {position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:min(340px,94vw);padding:0;max-height:90dvh;overflow:auto;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:14px/1.4 var(--font)}
 #amh-video-servers::backdrop {background:#0006}
@@ -222,6 +224,24 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 #amh-video-servers .amh-regions button {width:100%;border:1px solid transparent;border-bottom-color:var(--line);background:var(--paper);color:var(--ink);font:inherit}
 #amh-video-servers .amh-regions button[aria-pressed=true] {border:1px solid var(--accent);box-shadow:inset 3px 0 var(--accent);font-weight:bold}
 #amh-video-servers .amh-regions button:enabled:hover {background:var(--hover)}
+#amh-home #amh-patch-notes {
+  box-sizing:border-box;width:min(550px,calc(100% - 24px));max-height:calc(100dvh - 24px);
+  padding:0;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);
+  box-shadow:3px 3px var(--shadow);font:14px/1.45 var(--font);text-align:start
+}
+#amh-patch-notes[open] {display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#amh-patch-notes::backdrop {background:#0006}
+#amh-patch-notes header,#amh-patch-notes footer {display:flex;align-items:center;gap:8px;padding:8px 12px}
+#amh-patch-notes header {justify-content:space-between;background:var(--accent);color:var(--on-accent)}
+#amh-home #amh-patch-notes h2 {display:block;margin:0;padding:0;border:0;color:inherit;font:700 16px/1.4 var(--font)}
+#amh-home #amh-patch-notes h2::after {display:none}
+#amh-patch-notes ul {min-height:0;margin:0;padding:12px 16px 12px 34px;overflow:auto;scrollbar-width:thin}
+#amh-patch-notes li {display:list-item;list-style:disc outside}
+#amh-patch-notes li+li {margin-top:8px}
+#amh-patch-notes footer {justify-content:flex-end;background:var(--paper);border-top:1px solid var(--line)}
+#amh-patch-notes button {min-height:30px;padding:4px 12px;border:1px solid var(--line);background:var(--accent);color:var(--on-accent);font:inherit;cursor:pointer}
+#amh-patch-notes header button {display:grid;place-items:center;width:28px;min-height:28px;padding:0;border-color:currentColor;font:700 17px/1 var(--font)}
+#amh-patch-notes button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
 #amh-home #amh-notice {margin-top: 18px; color: var(--ink)}
 /* Classic desktop windows, striped title bars and a raised command list. */
 #amh-home .amh-card, #amh-home .amh-modes {box-shadow: 3px 3px var(--shadow)}
@@ -236,8 +256,8 @@ input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer
 #amh-home .amh-link:first-of-type {border-top: 0}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTabContainer {top: 0; bottom: 48px !important; height: calc(100% - 48px) !important}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter {display: grid; grid-template-columns: 1fr 1fr 68px; align-items: stretch; gap: 4px; left: 0; right: 0; bottom: 0; width: 100%; height: 48px; padding: 6px; margin: 0; box-sizing: border-box; background: var(--dock); border-top: 1px solid var(--line); box-shadow: none}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter .socialFooterTab {position: relative; inset: auto; float: none; width: auto; height: 100%; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; color: #d1d4d4; box-shadow: none; transform: none; overflow: visible}
-:is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter .socialFooterTab:hover {background: #30383b}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter .socialFooterTab {position: relative; inset: auto; float: none; width: auto; height: 100%; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; color: var(--amh-paint-home-and-settings-d1d4d4,#d1d4d4); box-shadow: none; transform: none; overflow: visible}
+:is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter .socialFooterTab:hover {background: var(--amh-paint-home-and-settings-30383b,#30383b)}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter .socialFooterTab.selected {background: var(--tab); color: var(--tab-ink)}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter :is(.socialFooterTab > *, .socialTabBottomTextContainer, .socialTabBottomTextContainerInner, #socialTabFriendsText, #socialTabAllText, #socialTabProfileText) {transform: none; box-shadow: none; text-shadow: none}
 :is(#amh-home,#roomBrowserPage,#lobbyPage) #socailTabFooter :is(.socialTabBottomTextContainer, .socialTabBottomTextContainerInner, #socialTabFriendsText, #socialTabAllText, #socialTabProfileText) {display: grid; place-items: center; position: static; inset: auto; width: 100%; height: 100%; margin: 0; padding: 0; font: 600 13px/1.15 var(--font); color: inherit}
@@ -259,9 +279,9 @@ html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage
   color: var(--ink);
 }
 html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab :is(.amqFriendPlusAvatarWrap,.amqFriendPlusSearchWrap,.amqFriendPlusAllUsersSearchWrap) {background-color: var(--surface)}
-html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusRow {border-bottom-color: #cccac1}
-html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusFavoriteToggle {color: #725513}
-html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusRemoveButton {color: #97343b}
+html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusRow {border-bottom-color: var(--amh-paint-home-and-settings-cccac1,#cccac1)}
+html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusFavoriteToggle {color: var(--amh-paint-home-and-settings-725513,#725513)}
+html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .amqFriendPlusRemoveButton {color: var(--amh-paint-home-and-settings-97343b,#97343b)}
 html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab .socialFooterTab:not(.selected) {color: var(--muted)}
 html:has(#amh-home[data-mode="white"]) :is(#amh-home,#roomBrowserPage,#lobbyPage) #socialTab :is(.socialFooterTab:not(.selected):hover,.socialTabPlayerEntry.profileOpen .stPlayerName,.amqFriendPlusSectionTitle:hover) {background-color: var(--hover)}
 /* Keep the chat layer and floating windows available when the footer chrome is gone. */
@@ -788,8 +808,8 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 }
 #songHistoryWindow .shSongTable .shRow:hover, .amh-history-window #listWindowTable .songData:hover {background:var(--hover)}
 #songHistoryWindow, .amh-history-window {
-  --history-correct-row:color-mix(in srgb, #42985a 20%,var(--surface));
-  --history-wrong-row:color-mix(in srgb, #bb434a 18%,var(--surface))
+  --history-correct-row:color-mix(in srgb, var(--amh-paint-home-and-settings-42985a,#42985a) 20%,var(--surface));
+  --history-wrong-row:color-mix(in srgb, var(--amh-paint-home-and-settings-bb434a,#bb434a) 18%,var(--surface))
 }
 #songHistoryWindow .shSongTable tr.correctGuess, .amh-history-window #listWindowTable .correctGuess:not(.guessHidden) {background:var(--history-correct-row)}
 #songHistoryWindow .shSongTable tr.wrongGuess, .amh-history-window #listWindowTable .incorrectGuess:not(.guessHidden) {background:var(--history-wrong-row)}
@@ -1009,7 +1029,7 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 #songHistoryWindow .shGameContainer .shGameLoadButton {display:block; width:fit-content; margin:4px auto 8px; padding:4px 10px; background:var(--paper); border:1px solid var(--line); color:var(--ink); font:inherit; box-shadow:none}
 #songHistoryWindow .shGameContainer .shGameLoadButton.hide {display:none}
 #songHistoryWindow .shRow .shAddCustomListButton[data-amh-saved],
-#elCustomListQuickAssignContainer button[aria-pressed=true] {background:#226a40; border-color:#4d9969; color:white}
+#elCustomListQuickAssignContainer button[aria-pressed=true] {background:var(--amh-paint-home-and-settings-226a40,#226a40); border-color:var(--amh-paint-home-and-settings-4d9969,#4d9969); color:var(--amh-paint-home-and-settings-ffffff,white)}
 #elCustomListQuickAssignContainer.amh-list-picker {left:50% !important; top:50% !important; transform:translate(-50%,-50%); width:min(650px,calc(100vw - 16px)); max-height:calc(100dvh - 16px); display:flex; flex-direction:column; background:var(--paper); color:var(--ink); border:1px solid var(--line); box-shadow:4px 4px 0 var(--shadow); font:14px/1.4 var(--font); text-align:left}
 #elCustomListQuickAssignContainer.hide {display:none !important}
 .amh-list-picker *, .amh-list-picker {box-sizing:border-box; border-radius:0 !important; text-shadow:none}
@@ -1193,9 +1213,9 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
   text-align: start; color: inherit; text-shadow: none; overflow-wrap: anywhere;
 }
 #rankedModeSelector .rmsModeName {order: -1; font: bold 20px/1.25 var(--font)}
-#rmsNoviceSelector, :is(.rbrGameMode,.amh-setting-chip)[data-amh-mode*=novice] {--rank-color:#216557}
-#rmsExpertSelector, :is(.rbrGameMode,.amh-setting-chip)[data-amh-mode*=expert] {--rank-color:#794377}
-#rankedModeSelector .rmsModeName {padding:3px 8px;background:var(--rank-color);color:white}
+#rmsNoviceSelector, :is(.rbrGameMode,.amh-setting-chip)[data-amh-mode*=novice] {--rank-color:var(--amh-paint-browsers-and-windows-216557,#216557)}
+#rmsExpertSelector, :is(.rbrGameMode,.amh-setting-chip)[data-amh-mode*=expert] {--rank-color:var(--amh-paint-browsers-and-windows-794377,#794377)}
+#rankedModeSelector .rmsModeName {padding:3px 8px;background:var(--rank-color);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
 #rankedModeSelector .rmsModeDescription {font: 14px/1.5 var(--font); color: var(--muted)}
 #rankedModeSelector .rmsModeClosed {
   order: 1; margin-top: auto; border: 1px solid var(--line); padding: 2px 6px; background: var(--surface);
@@ -1365,10 +1385,10 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 #customQuizSelectorWindow .cqsQuizEntryBadgeContainer {display: none}
 #customQuizSelectorWindow .cqsQuizEntry[data-amh-medal] {border: 2px solid var(--medal-color)}
 #customQuizSelectorWindow .cqsQuizEntry[data-amh-medal].selected {outline-offset: -4px}
-#customQuizSelectorWindow [data-amh-medal="bronze"] {--medal-color: #cd7f32}
-#customQuizSelectorWindow [data-amh-medal="silver"] {--medal-color: #c0c0c0}
-#customQuizSelectorWindow [data-amh-medal="gold"] {--medal-color: #ffd700}
-#customQuizSelectorWindow [data-amh-medal="diamond"] {--medal-color: #b9f2ff}
+#customQuizSelectorWindow [data-amh-medal="bronze"] {--medal-color: var(--amh-paint-browsers-and-windows-cd7f32,#cd7f32)}
+#customQuizSelectorWindow [data-amh-medal="silver"] {--medal-color: var(--amh-paint-browsers-and-windows-c0c0c0,#c0c0c0)}
+#customQuizSelectorWindow [data-amh-medal="gold"] {--medal-color: var(--amh-paint-browsers-and-windows-ffd700,#ffd700)}
+#customQuizSelectorWindow [data-amh-medal="diamond"] {--medal-color: var(--amh-paint-browsers-and-windows-b9f2ff,#b9f2ff)}
 #customQuizSelectorWindow .cqsQuizEntryInfoContainer {min-width: 0; padding-inline: 6px}
 #customQuizSelectorWindow .cqsQuizEntryInfoContainer::before {background: var(--hover)}
 #customQuizSelectorWindow :is(.cqsQuizEntryTitleContainer, .cqsQuizEntryStatsContainer, .cqsQuizEntryTagContainer, #cqsSideDescription, .cqsSideQuizStatContainer, .cqsHighscoreNameColumn) {
@@ -1439,14 +1459,14 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
   min-height:30px;padding:3px 7px;background:var(--paper);color:var(--muted);border:1px solid var(--line);
   font:600 12px/1.2 var(--font);opacity:1;text-decoration:none;box-shadow:none
 }
-#customQuizSelectorWindow {--cq-easy:#285e47;--cq-medium:#77541f;--cq-hard:#883f48}
-#customQuizSelectorWindow [data-filter-key=op] {--filter-fill:#2b5943}
-#customQuizSelectorWindow [data-filter-key=ed] {--filter-fill:#584470}
-#customQuizSelectorWindow [data-filter-key=in] {--filter-fill:#775628}
+#customQuizSelectorWindow {--cq-easy:var(--amh-paint-browsers-and-windows-285e47,#285e47);--cq-medium:var(--amh-paint-browsers-and-windows-77541f,#77541f);--cq-hard:var(--amh-paint-browsers-and-windows-883f48,#883f48)}
+#customQuizSelectorWindow [data-filter-key=op] {--filter-fill:var(--amh-paint-browsers-and-windows-2b5943,#2b5943)}
+#customQuizSelectorWindow [data-filter-key=ed] {--filter-fill:var(--amh-paint-browsers-and-windows-584470,#584470)}
+#customQuizSelectorWindow [data-filter-key=in] {--filter-fill:var(--amh-paint-browsers-and-windows-775628,#775628)}
 #customQuizSelectorWindow :is([data-filter-key=easy],[data-amh-chip=easy],[data-difficulty=easy]) {--filter-fill:var(--cq-easy)}
 #customQuizSelectorWindow :is([data-filter-key=medium],[data-amh-chip=medium],[data-difficulty=medium]) {--filter-fill:var(--cq-medium)}
 #customQuizSelectorWindow :is([data-filter-key=hard],[data-amh-chip=hard],[data-difficulty=hard]) {--filter-fill:var(--cq-hard)}
-#customQuizSelectorWindow .cqsFilterOption:is([data-filter-state=on],[data-filter-state=include]) {background:var(--filter-fill,var(--accent));color:white}
+#customQuizSelectorWindow .cqsFilterOption:is([data-filter-state=on],[data-filter-state=include]) {background:var(--filter-fill,var(--accent));color:var(--amh-paint-browsers-and-windows-ffffff,white)}
 #customQuizSelectorWindow .cqsFilterOption[data-filter-state=any] {border-bottom:3px solid var(--filter-fill);color:var(--ink)}
 #customQuizSelectorWindow .cqsFilterOption[data-filter-state=include]::before {content:"+"}
 #customQuizSelectorWindow .cqsFilterOption[data-filter-state=exclude] {border-style:dashed}
@@ -1469,20 +1489,20 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 #customQuizSelectorWindow .cqsQuizEntryStatsContainer {margin-top:auto;align-items:center;justify-content:space-between;gap:8px;padding:3px 9px;background:transparent}
 #customQuizSelectorWindow .cqsQuizEntryTagContainer {justify-content:flex-start;align-items:center;gap:4px;padding:5px 9px;background:transparent}
 #customQuizSelectorWindow :where(.cqsQuizEntryDifficulity,#cqsSideDifficulty,#cqsSideSelection,.cqsQuizEntryTag,.cqsSideTag) {
-  box-sizing:border-box;min-width:0;padding:2px 6px;border:0;border-radius:0;background:var(--filter-fill,#434e65);
-  color:white;font:600 12px/16px var(--font);text-shadow:none
+  box-sizing:border-box;min-width:0;padding:2px 6px;border:0;border-radius:0;background:var(--filter-fill,var(--amh-paint-browsers-and-windows-434e65,#434e65));
+  color:var(--amh-paint-browsers-and-windows-ffffff,white);font:600 12px/16px var(--font);text-shadow:none
 }
 #customQuizSelectorWindow :is(.cqsQuizEntryTagContainer,#cqsSideTagsContainer) {flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:thin}
 #customQuizSelectorWindow :is(.cqsQuizEntryTag,.cqsSideTag,.cqsQuizEntryDifficulity) {flex:none;white-space:nowrap}
 #customQuizSelectorWindow :is(.cqsQuizEntryTag,.cqsSideTag) {
-  --tag-line:#8493ad;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--tag-line);
+  --tag-line:var(--amh-paint-browsers-and-windows-8493ad,#8493ad);background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--tag-line);
 }
-#customQuizSelectorWindow [data-amh-chip=challenge] {--tag-line:#a28ac8}
-#customQuizSelectorWindow [data-amh-chip=top_list] {--tag-line:#819ddb}
-#customQuizSelectorWindow [data-amh-chip=favorites] {--tag-line:#9094bf}
-#customQuizSelectorWindow [data-amh-chip=training] {--tag-line:#719cab}
-#customQuizSelectorWindow [data-amh-chip=watched] {--filter-fill:#245849}
-#customQuizSelectorWindow [data-amh-chip=random] {--filter-fill:#364e86}
+#customQuizSelectorWindow [data-amh-chip=challenge] {--tag-line:var(--amh-paint-browsers-and-windows-a28ac8,#a28ac8)}
+#customQuizSelectorWindow [data-amh-chip=top_list] {--tag-line:var(--amh-paint-browsers-and-windows-819ddb,#819ddb)}
+#customQuizSelectorWindow [data-amh-chip=favorites] {--tag-line:var(--amh-paint-browsers-and-windows-9094bf,#9094bf)}
+#customQuizSelectorWindow [data-amh-chip=training] {--tag-line:var(--amh-paint-browsers-and-windows-719cab,#719cab)}
+#customQuizSelectorWindow [data-amh-chip=watched] {--filter-fill:var(--amh-paint-browsers-and-windows-245849,#245849)}
+#customQuizSelectorWindow [data-amh-chip=random] {--filter-fill:var(--amh-paint-browsers-and-windows-364e86,#364e86)}
 #customQuizSelectorWindow [data-amh-chip=empty] {display:none}
 
 #customQuizSelectorWindow #cqsSideContainer {width:clamp(260px,28%,365px)}
@@ -1533,8 +1553,8 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 #amqdleModal #amdTargetAMQdleContainer {padding: 12px; gap: 8px}
 :is(#amqdleModal, #amqdlePage) .amdTargetContent {background: var(--paper); color: var(--ink); border: 1px solid var(--line)}
 :is(#amqdleModal, #amqdlePage) .amdTargetContentName {font: bold 18px/1.4 var(--font); padding: 4px 10px}
-:is(#amqdleModal, #amqdlePage) .amdTargetContentSegment:is(.correct, .inProgress, .current) {color: #14191e}
-:is(#amqdleModal, #amqdlePage) .amdTargetContentSegment:is(.wrong, .unavailable) {color: #fff}
+:is(#amqdleModal, #amqdlePage) .amdTargetContentSegment:is(.correct, .inProgress, .current) {color: var(--amh-paint-browsers-and-windows-14191e,#14191e)}
+:is(#amqdleModal, #amqdlePage) .amdTargetContentSegment:is(.wrong, .unavailable) {color: var(--amh-paint-browsers-and-windows-ffffff,#fff)}
 #amqdleModal #amdTargetPlayButton {
   background: var(--accent); color: var(--on-accent); border: 1px solid var(--line); margin: 4px 0;
   font: bold 17px/1.4 var(--font); padding: 6px 18px;
@@ -1569,9 +1589,9 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 #amqdlePage #apGuessesContainerHeader {font: bold 16px/1.5 var(--font); text-align: start; padding: 0 6px; border-bottom: 1px solid var(--line)}
 #amqdlePage .apVideoBarStep:not(.active, .wrong, .correct) {background: var(--surface); color: var(--ink)}
 #amqdlePage .apVideoBarStep.active, #amqdlePage #apAnswerInputGuessButton {background: var(--accent); color: var(--on-accent)}
-#amqdlePage #apVideoMainContainer {color: #fff}
-#amqdlePage .apVideoBarStep.correct {color: #14191e}
-#amqdlePage .apVideoBarStep.wrong {color: #fff}
+#amqdlePage #apVideoMainContainer {color: var(--amh-paint-browsers-and-windows-ffffff,#fff)}
+#amqdlePage .apVideoBarStep.correct {color: var(--amh-paint-browsers-and-windows-14191e,#14191e)}
+#amqdlePage .apVideoBarStep.wrong {color: var(--amh-paint-browsers-and-windows-ffffff,#fff)}
 #amqdlePage #apAnswerInputField {min-width: 0; text-align: start; color: var(--ink); font: 15px var(--font)}
 #amqdlePage #apAnswerInput.answered {box-shadow: inset 0 0 0 1px var(--info)}
 #amqdleSetupModal :is(.amsSectionHeader, .amsCategoryHeader) {background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line); text-align: start}
@@ -1820,7 +1840,7 @@ html.amh-browsing #footerMenuBar, html.amh-browsing #questContainer:not(#amh-que
 #roomBrowserPage .amh-room-title .rbrPrivateContainer {position:static;inset:auto;width:22px;height:22px;flex:none;display:grid;place-items:center;border:1px solid var(--line);color:var(--muted)}
 #roomBrowserPage .amh-room-title .rbrPrivateContainer:is(.hidden,.hide,[hidden]) {display:none !important}
 #roomBrowserPage .amh-room-title .rbrPrivateContainer,
-#roomBrowserPage .amh-room-title .rbrPrivateContainer i {background:#312c1d;color:#ffda65}
+#roomBrowserPage .amh-room-title .rbrPrivateContainer i {background:var(--amh-paint-browsers-and-windows-312c1d,#312c1d);color:var(--amh-paint-browsers-and-windows-ffda65,#ffda65)}
 #roomBrowserPage .amh-room-details {display:grid;grid-template-columns:fit-content(42%) minmax(0,1fr) auto;gap:4px 8px;align-items:center;padding:7px 12px;border-bottom:1px solid var(--hover);font:12px/1.35 var(--font)}
 #roomBrowserPage .amh-room-details .rbrGameMode {max-width:100%;padding:2px 4px;font:bold 12px/1.3 var(--font);overflow-wrap:anywhere}
 #roomBrowserPage .amh-room-details .rbrHostContainer {overflow-wrap:anywhere;line-height:1.35}
@@ -1838,12 +1858,12 @@ html.amh-browsing #footerMenuBar, html.amh-browsing #questContainer:not(#amh-que
 #roomBrowserPage .rbrTypeEnding::after {content:"ED"}
 #roomBrowserPage .rbrTypeInsert::after {content:"IN"}
 #roomBrowserPage .rbRoom :is(.rbrTypeOpening,.rbrTypeEnding,.rbrTypeInsert)::after {font:bold 12px/1 var(--font)}
-#roomBrowserPage .rbRoom .rbrTypeOpening.rbrSelected {border:1px solid #477e69;background:#d6efdf;color:#194e36}
-#roomBrowserPage .rbRoom .rbrTypeEnding.rbrSelected {border:1px solid #856bb3;background:#eae0fb;color:#523570}
-#roomBrowserPage .rbRoom .rbrTypeInsert.rbrSelected {border:1px solid #aa8143;background:#f5e6c7;color:#664717}
-html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeOpening.rbrSelected {background:#203a30;color:#b1e2bd}
-html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeEnding.rbrSelected {background:#372d48;color:#ddc7fc}
-html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeInsert.rbrSelected {background:#3c3324;color:#f1d69c}
+#roomBrowserPage .rbRoom .rbrTypeOpening.rbrSelected {border:1px solid var(--amh-paint-browsers-and-windows-477e69,#477e69);background:var(--amh-paint-browsers-and-windows-d6efdf,#d6efdf);color:var(--amh-paint-browsers-and-windows-194e36,#194e36)}
+#roomBrowserPage .rbRoom .rbrTypeEnding.rbrSelected {border:1px solid var(--amh-paint-browsers-and-windows-856bb3,#856bb3);background:var(--amh-paint-browsers-and-windows-eae0fb,#eae0fb);color:var(--amh-paint-browsers-and-windows-523570,#523570)}
+#roomBrowserPage .rbRoom .rbrTypeInsert.rbrSelected {border:1px solid var(--amh-paint-browsers-and-windows-aa8143,#aa8143);background:var(--amh-paint-browsers-and-windows-f5e6c7,#f5e6c7);color:var(--amh-paint-browsers-and-windows-664717,#664717)}
+html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeOpening.rbrSelected {background:var(--amh-paint-browsers-and-windows-203a30,#203a30);color:var(--amh-paint-browsers-and-windows-b1e2bd,#b1e2bd)}
+html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeEnding.rbrSelected {background:var(--amh-paint-browsers-and-windows-372d48,#372d48);color:var(--amh-paint-browsers-and-windows-ddc7fc,#ddc7fc)}
+html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeInsert.rbrSelected {background:var(--amh-paint-browsers-and-windows-3c3324,#3c3324);color:var(--amh-paint-browsers-and-windows-f1d69c,#f1d69c)}
 #roomBrowserPage #rbRoomContainer .rbRoom .rbrButtonRow {position:relative;display:flex;gap:8px;margin:auto 0 0;padding:8px 12px 10px;border-top:1px solid var(--hover);width:100%;box-sizing:border-box}
 #roomBrowserPage .rbRoom .rbrButtonRow > .rbrButton {flex:1 1 0;min-width:0;margin:0}
 @media (max-width:720px) {
@@ -1863,24 +1883,24 @@ html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeInsert.rbrSelecte
   padding:0 6px 0 0; font:12px/1.2 var(--font);
 }
 #roomBrowserPage .amh-room-details .rbrGameMode {
-  --mode-fill:var(--other-mode-fill,#405283);
+  --mode-fill:var(--other-mode-fill,var(--amh-paint-browsers-and-windows-405283,#405283));
   display:flex; align-items:center; align-self:stretch; width:100%; min-width:0;
   box-sizing:border-box; padding:0 6px; margin:0; border:0; overflow:hidden;
-  background:var(--mode-fill); color:white; font:700 11px/1 var(--font);
+  background:var(--mode-fill); color:var(--amh-paint-browsers-and-windows-ffffff,white); font:700 11px/1 var(--font);
   white-space:nowrap; text-transform:none;
 }
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip):is([data-amh-mode=standard],[data-amh-mode=standard_quiz]) {--mode-fill:#405283}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=quick_draw] {--mode-fill:#854723}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=hint] {--mode-fill:#376137}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip):is([data-amh-mode=last_man_standing],[data-amh-mode=lives]) {--mode-fill:#793958}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=battle_royale] {--mode-fill:#843a34}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=boss_fight] {--mode-fill:#674288}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip):is([data-amh-mode=community],[data-amh-mode=community_quiz]) {--mode-fill:#286764}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=amq_awards] {--mode-fill:#705820}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=themed] {--mode-fill:#4c426f}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=ranked] {--mode-fill:#735127}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip):is([data-amh-mode=standard],[data-amh-mode=standard_quiz]) {--mode-fill:var(--amh-paint-browsers-and-windows-405283,#405283)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=quick_draw] {--mode-fill:var(--amh-paint-browsers-and-windows-854723,#854723)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=hint] {--mode-fill:var(--amh-paint-browsers-and-windows-376137,#376137)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip):is([data-amh-mode=last_man_standing],[data-amh-mode=lives]) {--mode-fill:var(--amh-paint-browsers-and-windows-793958,#793958)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=battle_royale] {--mode-fill:var(--amh-paint-browsers-and-windows-843a34,#843a34)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=boss_fight] {--mode-fill:var(--amh-paint-browsers-and-windows-674288,#674288)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip):is([data-amh-mode=community],[data-amh-mode=community_quiz]) {--mode-fill:var(--amh-paint-browsers-and-windows-286764,#286764)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=amq_awards] {--mode-fill:var(--amh-paint-browsers-and-windows-705820,#705820)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=themed] {--mode-fill:var(--amh-paint-browsers-and-windows-4c426f,#4c426f)}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=ranked] {--mode-fill:var(--amh-paint-browsers-and-windows-735127,#735127)}
 :is(#roomBrowserPage .rbrGameMode,.amh-setting-chip):is([data-amh-mode*=novice],[data-amh-mode*=expert]) {--mode-fill:var(--rank-color)}
-:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=jam] {--mode-fill:#2e616e}
+:is(#roomBrowserPage .rbrGameMode,.amh-setting-chip)[data-amh-mode=jam] {--mode-fill:var(--amh-paint-browsers-and-windows-2e616e,#2e616e)}
 #roomBrowserPage .amh-room-details .rbrHostContainer {display:none}
 #roomBrowserPage .amh-room-details :is(.amh-room-host,.rbrId) {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
 #roomBrowserPage .amh-room-details .rbrId {text-align:end}
@@ -1896,9 +1916,9 @@ html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeInsert.rbrSelecte
 #roomBrowserPage .amh-room-totals > * {float:none;width:auto;margin:0;white-space:nowrap;font-size:12px;word-spacing:-1px}
 #roomBrowserPage .amh-room-stats .rbrSongFilterContainer {grid-area:2/1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #roomBrowserPage .amh-room-stats [data-pool] {box-sizing:border-box;justify-self:start;width:var(--room-types-width);padding:2px 6px;color:var(--ink);line-height:1.25}
-:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=watched] {background:#245849;color:#fff}
-:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=random] {background:#364e86;color:#fff}
-:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=mix] {background:#684878;color:#fff}
+:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=watched] {background:var(--amh-paint-browsers-and-windows-245849,#245849);color:var(--amh-paint-browsers-and-windows-ffffff,#fff)}
+:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=random] {background:var(--amh-paint-browsers-and-windows-364e86,#364e86);color:var(--amh-paint-browsers-and-windows-ffffff,#fff)}
+:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=mix] {background:var(--amh-paint-browsers-and-windows-684878,#684878);color:var(--amh-paint-browsers-and-windows-ffffff,#fff)}
 #roomBrowserPage .amh-room-stats .rbrSelectionContainer {grid-area:1/1;width:var(--room-types-width);padding:0}
 #roomBrowserPage .amh-room-stats .rbrSelectionContainerInner {display:grid;grid-template-columns:repeat(3,var(--room-stat-cell));gap:var(--room-stat-gap)}
 #roomBrowserPage .amh-room-stats .rbrProgressContainerOuter {grid-area:1/2;max-width:none}
@@ -1944,7 +1964,7 @@ html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeInsert.rbrSelecte
 #roomBrowserPage #rbFilterContainer #rbGameCounter {float:none!important;flex:0 0 10ch;width:10ch;margin:0;text-align:end;white-space:nowrap;font:13px/1.2 var(--font);font-variant-numeric:tabular-nums}
 #roomBrowserPage #rbGameCounter :is(h3,h4,h5,h6) {margin:0;font:inherit}
 #roomBrowserPage #rbFilterContainer .amh-room-search-tools {flex:0 1 auto;min-width:0}
-:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=custom] {background:#765226;color:white}
+:is(#roomBrowserPage .amh-room-stats *,.amh-setting-chip)[data-pool=custom] {background:var(--amh-paint-browsers-and-windows-765226,#765226);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
 #roomBrowserPage .amh-room-stats .amh-room-totals {grid-template-columns:max-content max-content;gap:8px}
 #roomBrowserPage .amh-room-totals > * {word-spacing:normal;font-variant-numeric:tabular-nums}
 #mhHostModal.amh-solo-full .amh-setup-empty,
@@ -1997,10 +2017,10 @@ html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeInsert.rbrSelecte
   box-sizing:border-box;flex:0 0 44px;width:44px;min-width:0;min-height:30px;display:grid;place-items:center;overflow-wrap:anywhere;
   border:1px solid var(--line);padding:2px;background:var(--paper);color:var(--ink);font:700 13px/1.2 var(--font)
 }
-:is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.correct {background:#285846;color:white}
-:is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.wrong {background:#773d46;color:white}
+:is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.correct {background:var(--amh-paint-browsers-and-windows-285846,#285846);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
+:is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.wrong {background:var(--amh-paint-browsers-and-windows-773d46,#773d46);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
 :is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.current {background:var(--accent);color:var(--on-accent)}
-:is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.inProgress {background:#755919;color:white}
+:is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.inProgress {background:var(--amh-paint-browsers-and-windows-755919,#755919);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
 :is(#amqdleModal,#amqdlePage) .amdTargetContentSegment.unavailable {background:var(--hover);color:var(--muted)}
 #amqdleModal #amdTargetPlayButton {box-sizing:border-box;align-self:center;width:min(100%,300px);margin:4px 0 0;padding:9px;font:700 15px/1.3 var(--font)}
 #amqdleModal #amdRightMainContainer {box-sizing:border-box;width:auto;height:auto;max-height:min(52dvh,330px);padding:12px;overflow:auto}
@@ -2031,7 +2051,7 @@ html:has(#amh-home[data-mode="dark"]) #roomBrowserPage .rbrTypeInsert.rbrSelecte
 }
 :is(#amqdleModal,#amqdlePage) .amdTargetContentSegmentContainer:has(> :last-child:nth-child(-n+3)) > .amdTargetContentSegment {width:100%;padding-inline:0}
 #amqdleModal > .modal-dialog {width:min(900px,calc(100% - 20px))}
-#amqdlePage:has(.amh-daily-window) {background:color-mix(in srgb,var(--paper) 88%,black)}
+#amqdlePage:has(.amh-daily-window) {background:color-mix(in srgb,var(--paper) 88%,var(--amh-paint-browsers-and-windows-000000,black))}
 #amqdlePage:has(.amh-daily-window) :is(#apBackButton,#apAvatarContainerOuter,#apAvatarContainer) {display:none!important}
 #amqdlePage .amh-daily-window {
   position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:10;
@@ -2139,8 +2159,8 @@ html:has(#amqdlePage.amh-daily-overlay,#amqdlePage:not(.hide,.hidden,[hidden]) .
 #amqdlePage #apVideoTopBar {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;border:0;background:var(--paper);padding:4px}
 #amqdlePage #apVideoTopBar .apVideoBarStep {display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;padding:4px 1px;border:1px solid var(--line);border-radius:0}
 #amqdlePage #apVideoTopBar .apVideoBarStepPoint {opacity:1;font-size:11px;color:inherit;border-inline-end:1px solid currentColor;padding-inline-end:4px}
-#amqdlePage #apVideoTopBar .apVideoBarStep.correct {background:#285846;color:white}
-#amqdlePage #apVideoTopBar .apVideoBarStep.wrong {background:#773d46;color:white}
+#amqdlePage #apVideoTopBar .apVideoBarStep.correct {background:var(--amh-paint-browsers-and-windows-285846,#285846);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
+#amqdlePage #apVideoTopBar .apVideoBarStep.wrong {background:var(--amh-paint-browsers-and-windows-773d46,#773d46);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
 
 #amqdlePage #apGuessesContainerHeader {margin:0;padding:4px 6px}
 #amqdlePage #apGuessesListContainer {display:grid;grid-auto-rows:minmax(32px,auto);align-content:start;gap:0}
@@ -2191,10 +2211,10 @@ html:has(#amqdlePage.amh-daily-overlay,#amqdlePage:not(.hide,.hidden,[hidden]) .
 #amqdlePage .amh-daily-window #apGuessesListContainer {display:grid!important;flex:none;grid-auto-rows:minmax(32px,auto)}
 #amqdlePage .amh-daily-window #apGuessesContainer {height:auto;min-height:0;padding:6px 8px 2px}
 #amqdlePage .amh-daily-window > header .amh-daily-back {width:auto;min-width:44px;padding:0 8px;font:700 12px/1 var(--font)}
-#amqdlePage .amdTargetContent[data-difficulty=easy] {--difficulty-color:#285846}
-#amqdlePage .amdTargetContent[data-difficulty=medium] {--difficulty-color:#725322}
-#amqdlePage .amdTargetContent[data-difficulty=hard] {--difficulty-color:#803d4b}
-#amqdlePage .amdTargetContent[data-difficulty] .amdTargetContentName {background:var(--difficulty-color);color:white}
+#amqdlePage .amdTargetContent[data-difficulty=easy] {--difficulty-color:var(--amh-paint-browsers-and-windows-285846,#285846)}
+#amqdlePage .amdTargetContent[data-difficulty=medium] {--difficulty-color:var(--amh-paint-browsers-and-windows-725322,#725322)}
+#amqdlePage .amdTargetContent[data-difficulty=hard] {--difficulty-color:var(--amh-paint-browsers-and-windows-803d4b,#803d4b)}
+#amqdlePage .amdTargetContent[data-difficulty] .amdTargetContentName {background:var(--difficulty-color);color:var(--amh-paint-browsers-and-windows-ffffff,white)}
 #amqdlePage #apVideoTopBar .apVideoBarStep {gap:6px;flex-wrap:wrap;padding:3px;align-content:center}
 #amqdlePage #apVideoTopBar .apVideoBarStepPoint {
   box-sizing:border-box;padding:2px 4px;border:0;background:var(--paper);color:var(--ink);font:700 11px/1.2 var(--font)
@@ -2303,8 +2323,8 @@ html:has(#amqdlePage.amh-daily-overlay,#amqdlePage:not(.hide,.hidden,[hidden]) .
 #chatContainer.amh-chat-dock .chatBoxFooter h4 span {font: inherit !important; transform: none}
 #chatContainer.amh-chat-dock .chatBoxFooter h4.chatBoxTextGlow {display: none}
 #chatContainer.amh-chat-dock .chatBox:has(.chatBoxContainer.open) .chatBoxFooter {background: var(--tab); color: var(--tab-ink)}
-#chatContainer.amh-chat-dock .chatBoxFooter:has(.chatHighlight) {box-shadow: inset 0 -2px #829dfd;gap:7px}
-#chatContainer.amh-chat-dock .chatBoxFooter:has(.chatHighlight)::before {content:"";display:block;position:static;flex:none;width:8px;height:8px;transform:none;background:#829dfd}
+#chatContainer.amh-chat-dock .chatBoxFooter:has(.chatHighlight) {box-shadow: inset 0 -2px var(--amh-paint-chat-829dfd,#829dfd);gap:7px}
+#chatContainer.amh-chat-dock .chatBoxFooter:has(.chatHighlight)::before {content:"";display:block;position:static;flex:none;width:8px;height:8px;transform:none;background:var(--amh-paint-chat-829dfd,#829dfd)}
 #chatContainer.amh-chat-dock .chatBoxFooter h4.chatHighlight {font-weight:700;color:inherit;animation:none;text-shadow:none}
 #chatContainer.amh-chat-dock .amh-chat-drop .chatBoxFooter {outline:2px solid var(--info);outline-offset:-2px}
 #chatContainer.amh-chat-dock .amh-chat-retract {flex:none;min-width:36px;border:0;border-left:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 13px var(--font)}
@@ -2828,7 +2848,7 @@ html:has(#amqdlePage.amh-daily-overlay,#amqdlePage:not(.hide,.hidden,[hidden]) .
 #mhHostModal.quizBuilderMode.amh-solo .modal-footer #mhCreateButton {background:var(--accent);color:var(--on-accent);font-weight:700}
 
 html.amh-in-room #footerMenuBar {display:none!important}
-html:is(.amh-in-room,.amh-playing) #gameChatPage {height:100%;background:var(--paper,#191b22)}
+html:is(.amh-in-room,.amh-playing) #gameChatPage {height:100%;background:var(--paper,var(--amh-paint-lobby-191b22,#191b22))}
 html:is(.amh-in-room,.amh-playing) #gameChatPage > .col-xs-9 {background:none}
 #lobbyPage:not(.hidden,.hide,[hidden]) {
   display:grid;grid-template-columns:clamp(210px,20vw,320px) minmax(0,1fr);
@@ -2878,7 +2898,7 @@ html:is(.amh-in-room,.amh-playing) #gameChatPage > .col-xs-9 {background:none}
 #lobbyPage .lobbyAvatarLevelContainer h3::before {content:"Lv. ";color:var(--muted)}
 #lobbyPage .lobbyAvatar .lobbyAvatarHostContainer {display:flex;align-items:center;gap:5px}
 #lobbyPage .lobbyAvatar .lobbyAvatarHostSubTextContainer {color:var(--info)}
-#lobbyPage .lobbyAvatar.lbReady {border-inline-start:3px solid #54816c}
+#lobbyPage .lobbyAvatar.lbReady {border-inline-start:3px solid var(--amh-paint-lobby-54816c,#54816c)}
 #lobbyPage .lobbyAvatar:not(.lbReady) {border-inline-start:3px solid var(--line)}
 #lobbyPage #lobbyAvatarContainer .lobbyAvatar.isSelf {
   order:-1;position:sticky;top:0;z-index:2;border-color:var(--accent);border-inline-start:3px solid var(--accent);
@@ -2902,11 +2922,11 @@ html:is(.amh-in-room,.amh-playing) #gameChatPage > .col-xs-9 {background:none}
 #lobbyPage #lobbyCountContainerOuter {grid-area:3/2;position:relative;inset:auto;width:auto;max-height:48px;display:flex;flex-direction:row;align-items:center;gap:5px;background:var(--surface)}
 #lobbyPage #lobbyCountContainer {display:flex;align-items:center;gap:5px;height:auto;width:auto}
 #lobbyPage #lobbyShuffleTeamButton {position:relative;inset:auto;grid-column:2;width:fit-content;align-self:end;border-radius:0}
-html:is(.amh-in-room,.amh-playing) #gameChatContainer {border-left:1px solid #727581;background:#262933;color:#f2f1ec;font:14px/1.4 Consolas,monospace}
-html:is(.amh-in-room,.amh-playing):has(#amh-home[data-mode=white]) #gameChatContainer {background:#fffef8;color:#202222}
+html:is(.amh-in-room,.amh-playing) #gameChatContainer {border-left:1px solid var(--amh-paint-lobby-727581,#727581);background:var(--amh-paint-lobby-262933,#262933);color:var(--amh-paint-lobby-f2f1ec,#f2f1ec);font:14px/1.4 Consolas,monospace}
+html:is(.amh-in-room,.amh-playing):has(#amh-home[data-mode=white]) #gameChatContainer {background:var(--amh-paint-lobby-fffef8,#fffef8);color:var(--amh-paint-lobby-202222,#202222)}
 html:is(.amh-in-room,.amh-playing) #gcChatMenu > div,html:is(.amh-in-room,.amh-playing) #gcChatMenu > div > * {transform:none;border-radius:0;color:inherit}
 html:is(.amh-in-room,.amh-playing) #gcChatMenu > div {background:transparent;border-bottom:1px solid currentColor}
-html:is(.amh-in-room,.amh-playing) #gcChatMenu > .selected {background:#435cae;color:white}
+html:is(.amh-in-room,.amh-playing) #gcChatMenu > .selected {background:var(--amh-paint-lobby-435cae,#435cae);color:var(--amh-paint-lobby-ffffff,white)}
 @media(max-width:850px){
   html:is(.amh-in-room,.amh-playing) #gameChatPage {overflow:auto}
   html:is(.amh-in-room,.amh-playing) #gameChatPage > .col-xs-9 {width:100%;height:max(440px,72dvh)}
@@ -2981,9 +3001,9 @@ html:is(.amh-in-room,.amh-playing) #gameChatPage > :is(.col-xs-9,#gameChatContai
 html:is(.amh-in-room,.amh-playing) #gameChatPage > .col-xs-9 {grid-area:1/1;position:relative}
 html:is(.amh-in-room,.amh-playing) #gameChatContainer {grid-area:1/3;border:0;background:var(--surface);color:var(--ink)}
 html.amh-in-room #lobbyPage {position:absolute;margin:0;padding:0}
-html:is(.amh-in-room,.amh-playing) .amh-chat-divider {display:block;position:relative;z-index:11;grid-area:1/2;background:var(--line,#747680);cursor:col-resize;touch-action:none}
+html:is(.amh-in-room,.amh-playing) .amh-chat-divider {display:block;position:relative;z-index:11;grid-area:1/2;background:var(--line,var(--amh-paint-lobby-747680,#747680));cursor:col-resize;touch-action:none}
 html:is(.amh-in-room,.amh-playing) .amh-chat-divider::after {content:"";position:absolute;inset:0 -4px;cursor:inherit}
-html:is(.amh-in-room,.amh-playing) .amh-chat-divider:is(:focus-visible,:hover) {background:#435cae;outline:0}
+html:is(.amh-in-room,.amh-playing) .amh-chat-divider:is(:focus-visible,:hover) {background:var(--amh-paint-lobby-435cae,#435cae);outline:0}
 html:is(.amh-in-room,.amh-playing) #gameChatPage.amh-chat-collapsed:not(.hidden,.hide,[hidden]) {grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 html:is(.amh-in-room,.amh-playing) .amh-chat-collapsed > :is(.amh-chat-divider,#gameChatContainer) {display:none}
 html:is(.amh-in-room,.amh-playing) #gameChatContainer #gcChatMenu {width:100%;margin:0;background:var(--paper);border-bottom:1px solid var(--line)}
@@ -3019,12 +3039,12 @@ html:is(.amh-active,.amh-in-room,.amh-browsing) #playerProfileLayer {z-index:110
 
 .amh-setting-chip {display:inline-block;vertical-align:middle;max-width:100%;padding:1px 5px;background:var(--hover);color:var(--ink);font:600 12px/1.4 var(--font);font-variant-numeric:tabular-nums}
 .amh-setting-chip + .amh-setting-chip {margin-inline-start:3px}
-.amh-setting-chip[data-amh-mode] {background:var(--mode-fill,#405283);color:white}
-.amh-setting-chip[data-song-type=op] {background:#245849;color:white}
-.amh-setting-chip[data-song-type=ed] {background:#594173;color:white}
-.amh-setting-chip[data-song-type=in] {background:#765226;color:white}
-.amh-setting-chip[data-format=teams] {background:#335c6a;color:white}
-.amh-setting-chip[data-setting="Guess time"],.amh-setting-chip[data-setting="Playback"] {background:#455269;color:white}
+.amh-setting-chip[data-amh-mode] {background:var(--mode-fill,var(--amh-paint-lobby-405283,#405283));color:var(--amh-paint-lobby-ffffff,white)}
+.amh-setting-chip[data-song-type=op] {background:var(--amh-paint-lobby-245849,#245849);color:var(--amh-paint-lobby-ffffff,white)}
+.amh-setting-chip[data-song-type=ed] {background:var(--amh-paint-lobby-594173,#594173);color:var(--amh-paint-lobby-ffffff,white)}
+.amh-setting-chip[data-song-type=in] {background:var(--amh-paint-lobby-765226,#765226);color:var(--amh-paint-lobby-ffffff,white)}
+.amh-setting-chip[data-format=teams] {background:var(--amh-paint-lobby-335c6a,#335c6a);color:var(--amh-paint-lobby-ffffff,white)}
+.amh-setting-chip[data-setting="Guess time"],.amh-setting-chip[data-setting="Playback"] {background:var(--amh-paint-lobby-455269,#455269);color:var(--amh-paint-lobby-ffffff,white)}
 #lobbyPage .lobbyAvatar .lobbyAvatarNameContainer {display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px}
 #lobbyPage .lobbyAvatar .lobbyAvatarNameContainerInner {min-width:0;max-width:100%}
 #lobbyPage .lobbyAvatar .lobbyAvatarHostSubTextContainer {flex:none;border:1px solid var(--line);padding:1px 5px;color:var(--info);background:var(--paper)}
@@ -3059,7 +3079,7 @@ html:is(.amh-in-room,.amh-playing) #gameChatContainer[data-amh-channel=team] #gc
 html:is(.amh-in-room,.amh-playing) #gcChatMenu > .amh-team-chat-tab {font:600 13px/1.25 var(--font);border-radius:0}
 html:is(.amh-in-room,.amh-playing) #gameChatContainer #gcChatMenu > :is(#gcGameChatButton,.amh-team-chat-tab:not([hidden])) {display:flex;flex-flow:row nowrap;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 html:is(.amh-in-room,.amh-playing) #gameChatContainer #gcChatMenu > :is(#gcGameChatButton,.amh-team-chat-tab) > :first-child:not(.amh-channel-unread) {position:static;display:block;min-width:0;width:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-html:is(.amh-in-room,.amh-playing) #gameChatContainer #gcChatMenu .amh-channel-unread {position:static;flex:none;margin:0;padding:1px 4px;background:#e7bb65;color:#211b11;font:700 11px/14px var(--font);font-variant-numeric:tabular-nums}
+html:is(.amh-in-room,.amh-playing) #gameChatContainer #gcChatMenu .amh-channel-unread {position:static;flex:none;margin:0;padding:1px 4px;background:var(--amh-paint-lobby-e7bb65,#e7bb65);color:var(--amh-paint-lobby-211b11,#211b11);font:700 11px/14px var(--font);font-variant-numeric:tabular-nums}
 html:is(.amh-in-room,.amh-playing) #gameChatContainer #gcChatMenu > :is(#gcSpectateListButton,#gcQueueListButton) {box-sizing:border-box;flex:0 0 auto;min-width:40px;padding-inline:8px}
 html:is(.amh-in-room,.amh-playing) #gcChatMenu :is(#gcSpectateListButton,#gcQueueListButton) h5 {font-size:0;gap:2px}
 html:is(.amh-in-room,.amh-playing) #gcChatMenu :is(#gcSpectateListButton,#gcQueueListButton) h5::before {font:600 13px/1 var(--font)}
@@ -3169,14 +3189,14 @@ html:is(.amh-in-room,.amh-playing) #gcEmojiLockInContainer {left:auto;right:7px;
 #lobbyPage .lobbyAvatar > .lobbyAvatarTeamContainer[role=button] {cursor:pointer}
 #lobbyPage .lobbyAvatar > .lobbyAvatarTeamContainer[aria-expanded=true] {box-shadow:inset 0 -3px var(--info)}
 #lobbyPage .lobbyAvatar > .lobbyAvatarTeamContainer h3 {font:700 14px/1.2 var(--font)!important;transform:none}
-#lobbyPage .lobbyAvatar > .lobbyAvatarTeamContainer h3[data-team] {color:white}
+#lobbyPage .lobbyAvatar > .lobbyAvatarTeamContainer h3[data-team] {color:var(--amh-paint-lobby-ffffff,white)}
 #lobbyPage .lobbyAvatar .lobbyAvatarTeamContainerIcon {display:none!important}
 #lobbyPage .lobbyAvatar .lobbyAvatarTeamSelector:not(:popover-open) {display:none!important}
 #lobbyPage .lobbyAvatar .amh-team-menu:popover-open {
   display:grid!important;grid-template-columns:repeat(4,32px);gap:3px;position:fixed;inset:auto;
   margin:0;padding:4px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:max-content;max-width:100vw
 }
-#lobbyPage .amh-team-menu [data-team] {background:hsl(var(--team-hue) 45% 32%);color:white;text-align:center;cursor:pointer}
+#lobbyPage .amh-team-menu [data-team] {background:var(--team-fill);color:var(--amh-paint-lobby-ffffff,white);text-align:center;cursor:pointer}
 #lobbyPage .amh-team-menu .active {outline:1px solid currentColor;outline-offset:-2px}
 #lobbyPage .amh-team-menu .disabled {opacity:.5;cursor:default}
 
@@ -3256,8 +3276,8 @@ html:is(.amh-in-room,.amh-playing) #gcEmojiLockInContainer {left:auto;right:7px;
 #playerProfileLayer .amh-profile-editor .amh-editor-stats .ppStatsValueContainer:has(.ppStatsHider.active) .ppStatsValue {visibility:hidden}
 #playerProfileLayer .amh-editor-stats .amh-stat-actions {grid-column:1/-1;padding:0;gap:5px}
 #playerProfileLayer .amh-editor-stats .amh-stat-actions button {min-height:25px;padding:2px 8px;border-radius:0}
-#playerProfileLayer .amh-stat-actions button[data-visibility=show] {background:#285846;color:white;border-color:#52876d}
-#playerProfileLayer .amh-stat-actions button[data-visibility=hide] {background:#783b45;color:white;border-color:#a5616a}
+#playerProfileLayer .amh-stat-actions button[data-visibility=show] {background:var(--amh-paint-lobby-285846,#285846);color:var(--amh-paint-lobby-ffffff,white);border-color:var(--amh-paint-lobby-52876d,#52876d)}
+#playerProfileLayer .amh-stat-actions button[data-visibility=hide] {background:var(--amh-paint-lobby-783b45,#783b45);color:var(--amh-paint-lobby-ffffff,white);border-color:var(--amh-paint-lobby-a5616a,#a5616a)}
 @media(max-width:580px){#playerProfileLayer .amh-editor-stats {grid-template-columns:minmax(0,1fr)}}
 
 /* The native result scroller remains the owner of AMQ's virtualized anime rows. */
@@ -3366,11 +3386,11 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
   border-radius:0;color:var(--ink);font-size:15px;line-height:1;opacity:1
 }
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongLikeStateContainer {border-radius:0;transform:none;background:var(--hover)}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongLikeStateContainer.liked {background:#285846;color:white}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongLikeStateContainer.disliked {background:#773d46;color:white}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongLikeStateContainer.liked {background:var(--amh-paint-song-library-285846,#285846);color:var(--amh-paint-song-library-ffffff,white)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongLikeStateContainer.disliked {background:var(--amh-paint-song-library-773d46,#773d46);color:var(--amh-paint-song-library-ffffff,white)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongExpandSubmitButton {border:1px solid var(--line);border-radius:0;background:var(--accent);color:var(--on-accent)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library #elQuestionFilter {width:min(100%,360px);margin:4px auto;transform:none}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongEntryNoUploadDisplay {transform:none;background:#855b25}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSongEntryNoUploadDisplay {transform:none;background:var(--amh-paint-song-library-855b25,#855b25)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library [hidden] {display:none!important}
 @media(max-width:760px) {
   :is(#expandLibraryPage,#customQuizCreatorPage).amh-library :is(#elFlexContainer,.amh-builder-layout) {grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"tools" "tabs" "panel";padding:4px;gap:4px}
@@ -3453,21 +3473,21 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elAnimeEntryAddCustomListContianer {flex:none;margin:0 0 0 auto}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elEntryContainerInner .elAnimeEntryHeader:has(.amh-lib-meta) :is(.elAnimeEntryCategory,.elAnimeEntrySongCountContainer) {display:none}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-meta {display:flex;align-items:center;gap:4px;font:700 11px/16px var(--font)}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library :is(.amh-lib-meta > span,.amh-lib-counts > span,.amh-lib-list-track) {padding:0 5px;white-space:nowrap;color:#fff;background:var(--lib-tag,#4f586e)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library :is(.amh-lib-meta > span,.amh-lib-counts > span,.amh-lib-list-track) {padding:0 5px;white-space:nowrap;color:var(--amh-paint-song-library-ffffff,#fff);background:var(--lib-tag,var(--amh-paint-song-library-4f586e,#4f586e))}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-counts {display:flex;gap:3px;margin-inline-start:auto}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-meta .amh-lib-year {--lib-tag:#435065}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-meta .amh-lib-season {--lib-tag:#50516d}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-meta .amh-lib-year {--lib-tag:var(--amh-paint-song-library-435065,#435065)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-meta .amh-lib-season {--lib-tag:var(--amh-paint-song-library-50516d,#50516d)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-searchbar .elFilterViewContainer .elFilterViewOption.selected {
   background:var(--accent)!important;color:var(--on-accent)!important;box-shadow:inset 0 -2px currentColor
 }
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-track-type="OP"] {--lib-tag:#285846}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-track-type="ED"] {--lib-tag:#604679}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-track-type="IN"] {--lib-tag:#795320}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind:is([data-kind=tv],[data-kind=season]) {--lib-tag:#394f81}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=movie] {--lib-tag:#793f59}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=ova] {--lib-tag:#305e6b}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=ona] {--lib-tag:#55558b}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=special] {--lib-tag:#665743}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-track-type="OP"] {--lib-tag:var(--amh-paint-song-library-285846,#285846)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-track-type="ED"] {--lib-tag:var(--amh-paint-song-library-604679,#604679)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-track-type="IN"] {--lib-tag:var(--amh-paint-song-library-795320,#795320)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind:is([data-kind=tv],[data-kind=season]) {--lib-tag:var(--amh-paint-song-library-394f81,#394f81)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=movie] {--lib-tag:var(--amh-paint-song-library-793f59,#793f59)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=ova] {--lib-tag:var(--amh-paint-song-library-305e6b,#305e6b)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=ona] {--lib-tag:var(--amh-paint-song-library-55558b,#55558b)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-kind[data-kind=special] {--lib-tag:var(--amh-paint-song-library-665743,#665743)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-anime-info {flex:none;min-height:0;max-height:48%;overflow:auto;border-top:1px solid var(--line);background:var(--surface);scrollbar-width:thin}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-anime-info summary {display:flex;align-items:center;gap:7px;position:sticky;top:0;z-index:1;margin:0;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:700 13px/1.4 var(--font)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-anime-info summary::before {content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:-3px 2px 0 0}
@@ -3498,7 +3518,7 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
 }
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-detail .elSongEntryTypeContainerOuter {position:relative;inset:auto;height:auto;width:fit-content;min-width:38px;overflow:visible}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-detail .elSongEntryTypeContainer {display:grid;place-items:center;padding:3px 5px;box-sizing:border-box;background:var(--lib-tag,var(--paper));border:0}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-detail .elSongEntryTypeText {color:white;font:700 12px/16px var(--font);margin:0;padding:0}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-detail .elSongEntryTypeText {color:var(--amh-paint-song-library-ffffff,white);font:700 12px/16px var(--font);margin:0;padding:0}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-detail .elSongEntryMainInfoContainer {position:static;min-width:0;width:100%;height:auto}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-detail .elSongEntryMainInfoInnerContainer {height:auto;width:100%;min-width:0}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-detail :is(.elSongEntryNameContainer,.elSongEntryArtistContainer,.elSongEntryMainTextContainer) {height:auto;width:100%;min-width:0;overflow:visible}
@@ -3518,7 +3538,7 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library :is(.elAnimeEntryAddCustomListButton,.elSongEntryAddCustomListButton) > *,
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library :is(.elAnimeEntryAddCustomListButton,.elSongEntryAddCustomListButton)::before {visibility:hidden}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library :is(.elAnimeEntryAddCustomListButton,.elSongEntryAddCustomListButton).amh-lib-added {
-  background-color:#226a40;border-color:#4d9969;color:white
+  background-color:var(--amh-paint-song-library-226a40,#226a40);border-color:var(--amh-paint-song-library-4d9969,#4d9969);color:var(--amh-paint-song-library-ffffff,white)
 }
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library #elCustomListHeaderContainer {display:flex;flex-flow:column;align-items:stretch;gap:5px;padding:5px 7px}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-listbar {display:flex;flex-wrap:wrap;align-items:center;gap:4px}
@@ -3595,12 +3615,12 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-info-grid > .elSongSamplePlayButton.playing {background:var(--accent);color:var(--on-accent)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elSamplePlayerController {visibility:hidden!important;pointer-events:none;transition:none!important}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library :is(.amh-lib-difficulty,.amh-lib-rate) {
-  display:inline-grid;place-items:center;background:var(--rate-color,#475165);color:#fff;min-width:4ch;
+  display:inline-grid;place-items:center;background:var(--rate-color,var(--amh-paint-song-library-475165,#475165));color:var(--amh-paint-song-library-ffffff,#fff);min-width:4ch;
   padding:2px 4px;font:700 11px/16px var(--font);white-space:nowrap;font-variant-numeric:tabular-nums
 }
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-band=low] {--rate-color:#873b47}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-band=middle] {--rate-color:#77501c}
-:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-band=high] {--rate-color:#28634f}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-band=low] {--rate-color:var(--amh-paint-song-library-873b47,#873b47)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-band=middle] {--rate-color:var(--amh-paint-song-library-77501c,#77501c)}
+:is(#expandLibraryPage,#customQuizCreatorPage).amh-library [data-band=high] {--rate-color:var(--amh-paint-song-library-28634f,#28634f)}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .amh-lib-rates {display:flex;flex-wrap:wrap;gap:4px 8px}
 :is(#expandLibraryPage,#customQuizCreatorPage).amh-library .elCustomListEntry.amh-lib-custom-song {
   display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;align-items:center;gap:5px
@@ -3659,7 +3679,7 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
 
 .amh-library .amh-rebroadcast {
   display:inline-block;vertical-align:middle;margin-inline-start:6px;padding:1px 5px;
-  background:#51535a;color:#fff;border:1px solid #70727a;border-radius:0;
+  background:var(--amh-paint-song-library-51535a,#51535a);color:var(--amh-paint-song-library-ffffff,#fff);border:1px solid var(--amh-paint-song-library-70727a,#70727a);border-radius:0;
   font:600 11px/1.3 var(--font);white-space:nowrap
 }
 
@@ -3719,8 +3739,21 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
   color:var(--ink);box-shadow:none;text-align:start;font:600 12px/1.45 var(--font)
 }
 #cqcQuizCreatorContainer .amh-rule-editor .cqcBlockRuleChangeSliderContainer {width:100%;align-items:stretch;gap:4px;padding:0}
-#cqcQuizCreatorContainer .amh-rule-editor .cqcBlockRuleChangeSliderContainerInner {gap:6px;max-width:100%;align-items:center}
-#cqcQuizCreatorContainer .amh-rule-editor .slider {width:auto;min-width:0;flex:1;margin:0 9px}
+#cqcQuizCreatorContainer .amh-rule-editor .cqcBlockRuleChangeSliderContainerInner {display:flex;width:100%;min-width:0;gap:6px;align-items:center}
+#cqcQuizCreatorContainer .amh-rule-editor :is(.cqcBlockRuleChangeBaseSliderContainer,.cqcBlockRuleChangeRandomSliderContainer) {
+  flex:1 1 0%;min-width:0;box-sizing:border-box;padding-inline:9px
+}
+#cqcQuizCreatorContainer .amh-rule-editor .slider.slider-horizontal {display:block;width:100%;min-width:0;height:20px;margin:0}
+#cqcQuizCreatorContainer .amh-rule-editor :has(> .amh-rule-values):not(.hide,.hidden,[hidden]) {
+  display:flex;align-items:center;gap:12px;padding-inline-end:0
+}
+#cqcQuizCreatorContainer .amh-rule-editor .slider.slider-horizontal:has(~ .amh-rule-values) {flex:1 1 0%;width:auto}
+#cqcQuizCreatorContainer .amh-rule-values {display:flex;align-items:center;gap:4px;flex:none}
+#cqcQuizCreatorContainer .amh-rule-editor .cqcBlockRuleChangeSliderContainerInner:has(> .cqcBlockRuleChangeRandomSliderContainer:not(.hide,.hidden,[hidden]) .amh-rule-values) {padding-block-start:15px}
+#cqcQuizCreatorContainer .amh-rule-values label {position:relative;display:flex;align-items:center;margin:0;color:var(--muted);font:11px/1.2 var(--font)}
+#cqcQuizCreatorContainer .amh-rule-values label > span {position:absolute;bottom:calc(100% + 1px);left:0}
+#cqcQuizCreatorContainer .amh-rule-values input {box-sizing:border-box;width:5ch;min-width:38px;height:27px;padding:2px 3px;border:1px solid var(--line);border-radius:0;background:var(--paper);color:var(--ink);font:13px/1.2 var(--font);text-align:center}
+#cqcQuizCreatorContainer .amh-rule-editor .cqcBlockRuleChangeSliderRandomButton {flex:none}
 #cqcQuizCreatorContainer .amh-rule-editor :is(.slider-track,.slider-selection,.slider-handle,.slider-tick) {border-radius:0;background-image:none;box-shadow:none}
 #cqcQuizCreatorContainer .amh-rule-editor .slider-track {height:6px;margin-top:-3px;background:var(--paper);border:1px solid var(--line)}
 #cqcQuizCreatorContainer .amh-rule-editor :is(.slider-selection,.slider-handle,.slider-tick.in-selection) {background-color:var(--accent)}
@@ -3729,14 +3762,19 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
   margin:0;padding:4px 6px;border:1px solid var(--line);border-radius:0;color:var(--ink);background:var(--paper);box-shadow:none
 }
 #cqcQuizCreatorContainer .amh-rule-editor :is(.cqcBlockRuleChangeOption,.cqcBlockRuleChangeSliderRandomButton):is(:hover,.active) {background:var(--accent);color:var(--on-accent)}
+#cqcQuizCreatorContainer .cqcRuleBlockInfo[role=button] {padding:3px 6px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+#cqcQuizCreatorContainer .cqcRuleBlockInfo[aria-expanded=true] {background:var(--tab);color:var(--tab-ink)}
+#cqcQuizCreatorContainer .amh-rule-info {display:grid;gap:4px;margin:0;padding:8px;background:var(--surface);border-bottom:1px solid var(--line);color:var(--ink);font:13px/1.4 var(--font)}
+#cqcQuizCreatorContainer .amh-rule-info div {display:flex;justify-content:space-between;gap:8px}
+#cqcQuizCreatorContainer .amh-rule-info dd {margin:0;font-variant-numeric:tabular-nums}
 #cqcQuizCreatorContainer :is(.cqcRuleBlockRightEdge,.cqcRuleBlockFooter) {display:none}
 #cqcQuizCreatorContainer .cqcRuleBlockTutorialText {width:auto;margin:0;transform:none;text-align:left;padding:12px 8px;color:var(--muted);font:13px/1.5 var(--font)}
 #cqcQuizCreatorContainer .cqcBlockInnerContainer {height:auto;background:var(--surface);border:1px solid var(--line);box-sizing:border-box}
 #cqcQuizCreatorContainer .amh-block-tools {display:flex;align-items:center;gap:5px;padding:4px 6px;border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
 #cqcQuizCreatorContainer .amh-block-tools strong {margin-right:auto}
-#customQuizCreatorPage .amh-block-tools .amh-block-delete:hover {background:#843944;color:white}
+#customQuizCreatorPage .amh-block-tools .amh-block-delete:hover {background:var(--amh-paint-quiz-builder-843944,#843944);color:var(--amh-paint-quiz-builder-ffffff,white)}
 #cqcQuizCreatorContainer .cqcBlockMainContainer {min-width:0;height:auto;padding:7px;gap:5px;flex-wrap:wrap;background:var(--surface);color:var(--ink);font:13px/1.4 var(--font)}
-#cqcQuizCreatorContainer .cqcSongBlockBlock .amh-block-tools {border-left:3px solid #8c88d6}
+#cqcQuizCreatorContainer .cqcSongBlockBlock .amh-block-tools {border-left:3px solid var(--amh-paint-quiz-builder-8c88d6,#8c88d6)}
 #cqcQuizCreatorContainer .cqcSongBlockSettingContainer {width:100%;min-width:0}
 #cqcQuizCreatorContainer .cqcSongBlockSettingContainerInner {width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,87px),1fr));gap:5px;padding:0;cursor:pointer}
 #cqcQuizCreatorContainer :is(.cqcSongBlockBlockNumberContainer,.cqcSongBlockBlockInfoContainer,.cqcBlockInfoCol) {display:contents}
@@ -3753,7 +3791,7 @@ html:is(.amh-library-active,.amh-builder-active) :is(#footerMenuBar,#chatContain
 }
 
 /* Native quiz, scoring and answer nodes continue to own the round state. */
-html.amh-playing #gameChatPage > .col-xs-9 {background:var(--paper,#191b22)}
+html.amh-playing #gameChatPage > .col-xs-9 {background:var(--paper,var(--amh-paint-gameplay-191b22,#191b22))}
 #quizPage:not(.cheatTest) {background:var(--paper);text-align:center}
 #quizPage .topMenuBar {box-sizing:border-box;position:relative;background:var(--surface);border-bottom:1px solid var(--line);text-align:start}
 #quizPage .topMenuBack, #quizPage .topMenuBack > div, #quizPage .qpOptionContainer, #quizPage .qpOptionContainer > div {transform:none;box-shadow:none;border-radius:0}
@@ -3767,7 +3805,7 @@ html.amh-playing #gameChatPage > .col-xs-9 {background:var(--paper,#191b22)}
 #quizPage #qpCounter {background:var(--accent);color:var(--on-accent);font:700 clamp(15px,2vw,20px)/1.4 var(--font);font-variant-numeric:tabular-nums}
 #quizPage #qpAnimeName {font:700 clamp(14px,2vw,21px)/1.25 var(--font)}
 #quizPage #qpAnimeNameHider {background:var(--surface);color:var(--ink)}
-#quizPage #qpVideoContainerInner {outline:1px solid var(--line);background:#101116}
+#quizPage #qpVideoContainerInner {outline:1px solid var(--line);background:var(--amh-paint-gameplay-101116,#101116)}
 #quizPage #qpVideoProgressBar {background-color:var(--accent)}
 #quizPage #qpAnswerInputContainer {background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:0;box-shadow:none}
 #quizPage #qpAnswerInputContainer:focus-within {border-color:var(--info);box-shadow:inset 2px 0 var(--info)}
@@ -3803,8 +3841,8 @@ html.amh-playing #quizPage:has(#qpVideoContainer):has(#qpAnswerInputContainer #q
 #quizPage .qpMultipleChoiceEntryContainer .qpMultipleChoiceEntry {box-sizing:border-box;inset-inline:2px;width:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:0;transform:none;box-shadow:none}
 #quizPage .qpMultipleChoiceEntry > * {transform:none}
 #quizPage .qpMultipleChoiceEntryContainer:is(.selected,.registered) .qpMultipleChoiceEntry {background:var(--tab);color:var(--tab-ink)}
-#quizPage .qpMultipleChoiceEntryContainer.correct .qpMultipleChoiceEntry {background:#275744;color:white}
-#quizPage .qpMultipleChoiceEntryContainer.wrong .qpMultipleChoiceEntry {background:#793e49;color:white}
+#quizPage .qpMultipleChoiceEntryContainer.correct .qpMultipleChoiceEntry {background:var(--amh-paint-gameplay-275744,#275744);color:var(--amh-paint-gameplay-ffffff,white)}
+#quizPage .qpMultipleChoiceEntryContainer.wrong .qpMultipleChoiceEntry {background:var(--amh-paint-gameplay-793e49,#793e49);color:var(--amh-paint-gameplay-ffffff,white)}
 #quizPage .qpMultipleChoiceEntryContainer:not(.inactive) .qpMultipleChoiceEntry:hover {outline:1px solid var(--info);outline-offset:-2px}
 .amh-game-chat-title,.amh-quiz-chat-toggle {display:none}
 html:is(.amh-in-room,.amh-playing) #gameChatContainer .amh-game-chat-title {
@@ -3841,7 +3879,7 @@ html.amh-playing #gcContent.bossMode #gcBossModeContainer.amh-boss-panel {
   & .qpLife {position:static;float:none;display:block;width:14px;height:18px;aspect-ratio:auto;background:transparent;transform:none;box-shadow:none}
   & .qpLife > * {display:none}
   & .qpLife::before {content:"♡";display:block;color:var(--muted);font:16px/18px "Segoe UI Symbol",sans-serif}
-  & .qpLife.active::before {content:"♥";color:light-dark(#ac3458,#f296ac)}
+  & .qpLife.active::before {content:"♥";color:light-dark(var(--amh-paint-gameplay-ac3458,#ac3458),var(--amh-paint-gameplay-f296ac,#f296ac))}
   & #gcBossModeSongCountContainerOuter {position:static;width:auto;height:auto;overflow:visible;margin-inline-start:auto}
   & #gcBossModeSongCountContainer {display:flex;align-items:center;gap:4px;width:auto;padding:1px 5px;margin:0;background:var(--paper);color:var(--ink);
     border:1px solid var(--line);transform:none;box-shadow:none;font:600 12px/16px var(--font)}
@@ -3892,8 +3930,8 @@ html:is(.amh-in-room,.amh-playing) .amh-game-chat-floating .amh-game-chat-title 
 #quizPage .qpAvatarScore {font:700 15px/1 var(--font);font-variant-numeric:tabular-nums}
 #quizPage .qpAvatarAnswerContainer {background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none}
 #quizPage .qpAvatarAnswerText:is(.rightAnswer,.wrongAnswer) {text-shadow:none}
-#quizPage .qpAvatarAnswerContainer:has(.rightAnswer) {background:#275744;color:white}
-#quizPage .qpAvatarAnswerContainer:has(.wrongAnswer) {background:#793e49;color:white}
+#quizPage .qpAvatarAnswerContainer:has(.rightAnswer) {background:var(--amh-paint-gameplay-275744,#275744);color:var(--amh-paint-gameplay-ffffff,white)}
+#quizPage .qpAvatarAnswerContainer:has(.wrongAnswer) {background:var(--amh-paint-gameplay-793e49,#793e49);color:var(--amh-paint-gameplay-ffffff,white)}
 #quizPage .qpVoteState {border-radius:0}
 /* Rails belong to the quiz column. Docking or resizing chat resizes that column. */
 html.amh-playing #footerMenuBar,
@@ -4026,7 +4064,7 @@ html.amh-playing #quizPage #qpStandingItemContainer .qpScoreBoardEntry {flex:1;m
 html.amh-playing #quizPage #qpStandingItemContainer .qpScoreBoardEntry > p {display:flex;align-items:center;gap:3px;margin:0;width:100%;font:600 12px/1.3 var(--font)!important}
 html.amh-playing #quizPage #qpStandingItemContainer .qpsPlayerName {order:-1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:none}
 html.amh-playing #quizPage #qpStandingItemContainer .qpsPlayerScore {order:3;flex:0 0 var(--score-width);text-align:center;font-weight:bold;font-variant-numeric:tabular-nums}
-html.amh-playing #quizPage #qpStandingItemContainer .qpsPlayerScore.rightAnswer {color:#88cd9f;text-shadow:none}
+html.amh-playing #quizPage #qpStandingItemContainer .qpsPlayerScore.rightAnswer {color:var(--amh-paint-gameplay-88cd9f,#88cd9f);text-shadow:none}
 html.amh-playing #quizPage #qpStandingItemContainer :is(.qpsPlayerGuessCount,.qpScoreBoardListNumber) {position:static;opacity:1;color:var(--muted);font-size:10px}
 html.amh-playing #quizPage #qpStandingItemContainer .qpScoreBoardListNumber {order:1;flex:0 0 23px;text-align:center;color:var(--info)}
 html.amh-playing #quizPage #qpStandingItemContainer .qpsPlayerGuessCount {order:2;flex:0 0 43px;text-align:center}
@@ -4059,11 +4097,11 @@ html.amh-playing #quizPage #qpStandingItemContainer .qpTeamStandingNumber[data-a
 .amh-hearts:not([hidden]) {display:inline-flex;flex:none;align-items:center;justify-content:center;gap:1px;white-space:nowrap}
 .amh-hearts i {position:relative;display:block;width:10px;height:14px;text-align:center;color:var(--muted);font:normal 13px/14px "Segoe UI Symbol",Arial,sans-serif}
 .amh-hearts i::before {content:"♡"}
-.amh-hearts i:is(.active,.charge,.partial)::before {content:"♥";color:#e78e9e}
-.amh-hearts i.charge::before {color:#86a9e7}
-.amh-hearts i.target::before {color:#dfad54}
+.amh-hearts i:is(.active,.charge,.partial)::before {content:"♥";color:var(--amh-paint-gameplay-e78e9e,#e78e9e)}
+.amh-hearts i.charge::before {color:var(--amh-paint-gameplay-86a9e7,#86a9e7)}
+.amh-hearts i.target::before {color:var(--amh-paint-gameplay-dfad54,#dfad54)}
 .amh-hearts i.partial::after {position:absolute;inset:0;content:"♡";background:var(--paper);clip-path:inset(0 0 0 50%)}
-html:has(#amh-home[data-mode=white]) .amh-hearts i:is(.active,.partial)::before {color:#aa4056}
+html:has(#amh-home[data-mode=white]) .amh-hearts i:is(.active,.partial)::before {color:var(--amh-paint-gameplay-aa4056,#aa4056)}
 html.amh-playing #quizPage .amh-standing-lives {display:none}
 html.amh-playing #quizPage .amh-lives-scores .amh-standing-lives {display:inline-flex;order:3;flex:0 0 var(--score-width);width:var(--score-width)}
 html.amh-playing #quizPage .amh-lives-scores .qpTeamStandingItem > .amh-standing-lives {position:absolute;right:4px;top:50%;transform:translateY(-50%);background:var(--paper)}
@@ -4115,9 +4153,9 @@ html.amh-playing #quizPage .amh-song-rating > :is(#qpUpvoteContainer,#qpDownvote
   margin:0;padding:0 3px;border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);box-shadow:none;transform:none
 }
 html.amh-playing #quizPage .amh-song-rating > div :is(i,p) {font-size:13px;line-height:1;transform:none;margin:0}
-html.amh-playing #quizPage .amh-song-rating > #qpUpvoteContainer.selected {background:#275744;color:white}
+html.amh-playing #quizPage .amh-song-rating > #qpUpvoteContainer.selected {background:var(--amh-paint-gameplay-275744,#275744);color:var(--amh-paint-gameplay-ffffff,white)}
 html.amh-playing #quizPage .amh-song-rating > #qpReportContainer.selected {background:var(--accent);color:var(--on-accent)}
-html.amh-playing #quizPage .amh-song-rating > #qpDownvoteContainer.selected {background:#793e49;color:white}
+html.amh-playing #quizPage .amh-song-rating > #qpDownvoteContainer.selected {background:var(--amh-paint-gameplay-793e49,#793e49);color:var(--amh-paint-gameplay-ffffff,white)}
 
 html.amh-playing #quizPage .amh-quiz-round {
   display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px;align-items:stretch;
@@ -4134,9 +4172,9 @@ html.amh-playing #quizPage .amh-quiz-round:has(.amh-guess-countdown:not([hidden]
   padding:8px 14px 10px;background:var(--paper);color:var(--ink);text-align:left
 }
 .amh-guess-countdown > span {font:500 10px/1.3 var(--font);letter-spacing:.1em;text-transform:uppercase}
-.amh-guess-countdown {--countdown-ink:#8eb7ff}
+.amh-guess-countdown {--countdown-ink:var(--amh-paint-gameplay-8eb7ff,#8eb7ff)}
 .amh-guess-countdown > strong {color:var(--countdown-ink);font:700 22px/1 var(--font);font-variant-numeric:tabular-nums}
-html:has(#amh-home[data-mode=white]) .amh-guess-countdown {--countdown-ink:#314fa5}
+html:has(#amh-home[data-mode=white]) .amh-guess-countdown {--countdown-ink:var(--amh-paint-gameplay-314fa5,#314fa5)}
 .amh-guess-countdown progress {grid-column:1/-1;width:100%;height:4px;appearance:none;border:0;background:var(--line);color:var(--countdown-ink)}
 .amh-guess-countdown progress::-webkit-progress-bar {background:var(--line)}
 .amh-guess-countdown progress::-webkit-progress-value {background:var(--countdown-ink)}
@@ -4165,11 +4203,11 @@ html.amh-playing #quizPage #qpSongInfoContainer :is(#qpSongName,#qpSongArtist,#q
 }
 html.amh-playing #quizPage #qpSongInfoContainer:has(#qpInfoHider:not(.hide,.hidden,[hidden])) > :not(:has(#qpInfoHider),#qpInfoHider,#qpSongInfoLinkRow) {visibility:hidden}
 html.amh-playing #quizPage #qpSongInfoContainer #qpSongType[data-i18ndata*=".song_type."] {
-  display:inline-block;width:fit-content;max-width:100%;box-sizing:border-box;padding:2px 6px;color:white;background:var(--song-type-fill,var(--accent))
+  display:inline-block;width:fit-content;max-width:100%;box-sizing:border-box;padding:2px 6px;color:var(--amh-paint-gameplay-ffffff,white);background:var(--song-type-fill,var(--accent))
 }
-#qpSongType[data-i18ndata*=".song_type.opening"] {--song-type-fill:#245849}
-#qpSongType[data-i18ndata*=".song_type.ending"] {--song-type-fill:#594173}
-#qpSongType[data-i18ndata*=".song_type.insert"] {--song-type-fill:#765226}
+#qpSongType[data-i18ndata*=".song_type.opening"] {--song-type-fill:var(--amh-paint-gameplay-245849,#245849)}
+#qpSongType[data-i18ndata*=".song_type.ending"] {--song-type-fill:var(--amh-paint-gameplay-594173,#594173)}
+#qpSongType[data-i18ndata*=".song_type.insert"] {--song-type-fill:var(--amh-paint-gameplay-765226,#765226)}
 html.amh-playing #quizPage #qpInfoHider {background:var(--paper);color:var(--muted);border-radius:0;font-size:0;z-index:1}
 html.amh-playing #quizPage #qpInfoHider > * {visibility:hidden}
 html.amh-playing #quizPage #qpInfoHider::after {content:"Awaiting reveal";position:absolute;top:8px;left:5px;font:13px/1.4 var(--font)}
@@ -4226,8 +4264,8 @@ html.amh-playing #qpReturnLobbyVoteContainer .leftVoteButton::before,
 html.amh-playing #qpReturnLobbyVoteContainer .leftVoteButton::after {content:none}
 html.amh-playing #qpReturnLobbyVoteContainer .leftVoteButton > * {margin:0;transform:none;font:600 13px/1.3 var(--font)}
 html.amh-playing #qpReturnLobbyVoteContainer:not(.voted) .leftVoteButton:hover {background:var(--hover);border-color:var(--info)}
-html.amh-playing #qpReturnLobbyVoteContainer .leftVoteButtonYes.selected {background:#285c49;color:#fff}
-html.amh-playing #qpReturnLobbyVoteContainer .leftVoteButtonNo.selected {background:#793e49;color:#fff}
+html.amh-playing #qpReturnLobbyVoteContainer .leftVoteButtonYes.selected {background:var(--amh-paint-gameplay-285c49,#285c49);color:var(--amh-paint-gameplay-ffffff,#fff)}
+html.amh-playing #qpReturnLobbyVoteContainer .leftVoteButtonNo.selected {background:var(--amh-paint-gameplay-793e49,#793e49);color:var(--amh-paint-gameplay-ffffff,#fff)}
 html.amh-playing #qpReturnLobbyVoteContainer .leftVoteTimerBar {position:absolute;inset:auto auto 0 0;width:100%;height:3px;background:var(--info);border-radius:0}
 
 /* Share the center column between playback, answer entry, and the entire roster. */
@@ -4260,7 +4298,7 @@ html.amh-playing #quizPage.amh-play-roster {
     width:calc((100% + 4px) * var(--team-span) - 4px)!important
   }
   & .amh-lives-teams :is(.amh-player-lives,.amh-play-team) {display:none!important}
-  & .amh-team-lives {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;padding:0 5px;border:1px solid var(--line);border-left:3px solid hsl(var(--team-hue) 48% 55%);background:var(--surface);color:var(--ink);font:700 12px/1 var(--font)}
+  & .amh-team-lives {box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;padding:0 5px;border:1px solid var(--line);border-left:3px solid var(--team-stripe,hsl(var(--team-hue) 48% 55%));background:var(--surface);color:var(--ink);font:700 12px/1 var(--font)}
   & .qpAvatarContainer {position:absolute;inset:0;width:100%;height:100%;margin:0}
   & .qpAvatarImageContainer {
     position:absolute;inset:0;width:100%;height:100%;
@@ -4298,8 +4336,8 @@ html.amh-playing #quizPage.amh-play-roster {
   & .amh-player-points {margin-left:auto;flex:none;padding:1px 4px;background:var(--surface);color:var(--info);font:700 13px/16px var(--font)}
   &:has(.amh-lives-scores) .amh-player-points {display:none}
   & .amh-player-meta,& .amh-player-list,& .amh-player-time {color:var(--muted);font-size:11px;line-height:14px}
-  & .amh-play-team {padding:0 4px;background:hsl(var(--team-hue) 45% 32%);color:white;font-weight:bold}
-  & .amh-player-time {display:grid;place-items:center;box-sizing:border-box;width:52px;height:17px;margin-left:auto;flex:none;background:#454955;color:#fff;font:600 11px/1 var(--font);font-variant-numeric:tabular-nums}
+  & .amh-play-team {padding:0 4px;background:var(--team-fill,hsl(var(--team-hue) 45% 32%));color:var(--amh-paint-gameplay-ffffff,white);font-weight:bold}
+  & .amh-player-time {display:grid;place-items:center;box-sizing:border-box;width:52px;height:17px;margin-left:auto;flex:none;background:var(--amh-paint-gameplay-454955,#454955);color:var(--amh-paint-gameplay-ffffff,#fff);font:600 11px/1 var(--font);font-variant-numeric:tabular-nums}
   & .amh-player-details .amh-player-time:empty {display:grid;visibility:hidden}
   & .amh-player-answer {
     display:block;flex:1;text-align:start;border:0;background:transparent;border-radius:0;
@@ -4308,8 +4346,8 @@ html.amh-playing #quizPage.amh-play-roster {
   & .amh-player-answer:enabled {pointer-events:auto;cursor:pointer;text-decoration:underline}
   & .amh-player-result {overflow:hidden;padding:0 4px;background:color-mix(in srgb,var(--paper) 87%,var(--ink));pointer-events:auto}
   & .amh-player-answer:disabled {pointer-events:none}
-  & .amh-player-details[data-result=correct] .amh-player-result {background:#275744;color:white}
-  & .amh-player-details[data-result=wrong] .amh-player-result {background:#793e49;color:white}
+  & .amh-player-details[data-result=correct] .amh-player-result {background:var(--amh-paint-gameplay-275744,#275744);color:var(--amh-paint-gameplay-ffffff,white)}
+  & .amh-player-details[data-result=wrong] .amh-player-result {background:var(--amh-paint-gameplay-793e49,#793e49);color:var(--amh-paint-gameplay-ffffff,white)}
   & .amh-player-list:not(:empty)::before {content:"List · "}
   & .amh-player-details :is(span:not(.amh-player-time),button):empty {display:none}
   & .qpScoreBoardEntry {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
@@ -4322,7 +4360,7 @@ html.amh-playing #quizPage.amh-play-roster {
     background:var(--surface);color:var(--ink);transform:translateX(-110%);transition:none;box-shadow:none
   }
   & .qpSkipContainer:is(.highlight,:hover):not(.votePreview,.preDisable) .qpVoteSkip {transform:none}
-  & .qpSkipContainer .qpVoteSkip.toggled {background:#275744;color:white}
+  & .qpSkipContainer .qpVoteSkip.toggled {background:var(--amh-paint-gameplay-275744,#275744);color:var(--amh-paint-gameplay-ffffff,white)}
   & .qpVoteSkip > p {display:grid;place-items:center;float:none;width:100%;height:100%;margin:0;transform:none;font:700 12px/1.15 var(--font)}
 }
 @container (min-height:72px) {
@@ -4427,8 +4465,8 @@ html:not(:has(#chatContainer.amh-chat-dock)) .amh-counter-dock-action {display:n
 .amh-counter-teams button,.amh-counter-lives button {display:grid;place-items:center;width:26px;height:26px;padding:0}
 .amh-counter output {display:block;padding:0;margin:0;text-align:center;color:var(--ink);font:inherit;font-variant-numeric:tabular-nums}
 .amh-counter-broadcast button[aria-pressed=true] {background:var(--accent);color:var(--on-accent)}
-.amh-counter output[data-band=empty] {color:#e88891}.amh-counter output[data-band=low] {color:#e3bd63}
-.amh-counter output[data-band=ok] {color:#71b48b}.amh-counter h4 {margin:4px 0 0;padding-top:6px;border-top:1px solid var(--line);font:inherit;font-weight:bold}
+.amh-counter output[data-band=empty] {color:var(--amh-paint-gameplay-e88891,#e88891)}.amh-counter output[data-band=low] {color:var(--amh-paint-gameplay-e3bd63,#e3bd63)}
+.amh-counter output[data-band=ok] {color:var(--amh-paint-gameplay-71b48b,#71b48b)}.amh-counter h4 {margin:4px 0 0;padding-top:6px;border-top:1px solid var(--line);font:inherit;font-weight:bold}
 
 html.amh-playing #quizPage .qpHintContainer {clip-path:none;justify-content:flex-start;gap:2px;pointer-events:none;padding:0 3px 2px}
 html.amh-playing #quizPage .amh-player-meta > .qpHintContainer {position:static;width:auto;min-width:0;overflow:hidden;padding:0}
@@ -4446,7 +4484,7 @@ html.amh-playing #quizPage #qpAmqHintText,html.amh-playing #quizPage .qpAmqHintB
 html.amh-playing #quizPage :is(.qpAmqHintButtonCost,#qpAmqHintSongPointContainer,#qpAmqHintSongPointText) {
   position:static;transform:none;border-radius:0;background:var(--tab);color:var(--tab-ink);height:auto;aspect-ratio:auto;padding:2px 4px;font:inherit
 }
-html.amh-playing #quizPage .qpAmqHintButton.used {background:#275744;color:white}
+html.amh-playing #quizPage .qpAmqHintButton.used {background:var(--amh-paint-gameplay-275744,#275744);color:var(--amh-paint-gameplay-ffffff,white)}
 html.amh-playing #quizPage #qpJamVoteContainer {background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none;transition:none;font:13px/1.3 var(--font)}
 html.amh-playing #quizPage #qpJamVoteHeader {height:32px;background:var(--accent);color:var(--on-accent)}
 html.amh-playing #quizPage #qpJamVoteHeader h1 {position:static;transform:none;padding:0 40px 0 8px;text-align:left;font:700 14px/32px var(--font)}
@@ -4464,11 +4502,358 @@ html.amh-playing #quizPage .qpJamVoteCategoryOption {
 html.amh-playing #quizPage .qpJamVoteCategoryOptionTextContainer {width:100%;height:auto;min-height:1.4em;overflow:hidden}
 html.amh-playing #quizPage .qpJamVoteCategoryOptionText {margin:0;padding:0;font:600 12px/1.35 var(--font)}
 html.amh-playing #quizPage .qpJamVoteCategoryOption.selected {background:var(--accent);color:var(--on-accent)}
-html.amh-playing #quizPage #qpJamVoteThemeContainer.displayResult .winVote .qpJamVoteCategoryOption {background:#275744;color:white}
+html.amh-playing #quizPage #qpJamVoteThemeContainer.displayResult .winVote .qpJamVoteCategoryOption {background:var(--amh-paint-gameplay-275744,#275744);color:var(--amh-paint-gameplay-ffffff,white)}
 html.amh-playing #quizPage .qpJamVoteCategoryVoteContainer {margin:0;min-height:26px;height:auto}
 html.amh-playing #quizPage .qpJamVoteCategoryVoteInner {border-radius:0;box-shadow:none}
+
+#amh-home {background-image:var(--amh-home-image,none);background-size:cover;background-position:center;background-repeat:no-repeat}
+html.amh-has-custom-background.amh-custom-game-background :is(#roomBrowserPage,#lobbyPage,#quizPage,#expandLibraryPage,#customQuizCreatorPage) {background-image:var(--amh-home-image);background-position:center;background-size:cover;background-repeat:no-repeat}
+#amh-home [data-home-action][hidden], #amh-home .amh-play:not(:has(.amh-mode:not([hidden]))) {display:none!important}
+@media(min-width:961px) {#amh-home .amh-layout:not(:has(.amh-mode:not([hidden]))) {grid-template-columns:minmax(244px,1fr) minmax(194px,1fr)}}
+#settingModal .amh-design-tab {
+  width:100%;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--muted);
+  text-align:left;font:700 14px/1.3 var(--font)
+}
+#settingModal .amh-design-tab:hover {background:var(--hover);color:var(--ink)}
+#settingModal .amh-design-tab[aria-expanded=true] {background:var(--tab);color:var(--tab-ink);border-color:var(--line);box-shadow:inset 3px 0 var(--accent)}
+#settingModal.amh-design-open .tabContainer>.tab.selected {background:transparent;color:var(--muted);box-shadow:none;border-color:transparent}
+#settingModal.amh-design-open .amh-settings-body:not(.amh-design-panel),#settingModal .amh-design-panel[hidden] {display:none!important}
+#settingModal .amh-design-panel section {padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line)}
+#settingModal .amh-design-panel h3 {font:700 15px/1.4 var(--font);margin:0 0 9px}
+#settingModal .amh-design-options {display:flex;flex-wrap:wrap;gap:5px}
+#settingModal .amh-design-modes {margin-bottom:12px}
+#settingModal .amh-design-panel .amh-design-scope {display:flex;align-items:center;gap:6px;margin:6px 0;font:inherit}
+#settingModal .amh-design-scope input {position:static;appearance:auto;opacity:1;width:15px;height:15px;margin:0;accent-color:var(--accent)}
+#settingModal .amh-design-panel :is(button,select),#settingModal .amh-design-panel input::file-selector-button {
+  min-height:30px;padding:4px 9px;color:var(--ink);border:1px solid var(--line);background:var(--paper);font:inherit;cursor:pointer
+}
+#settingModal .amh-design-panel button[aria-pressed=true] {color:var(--on-accent);background:var(--accent)}
+#settingModal .amh-design-panel button:hover {border-color:var(--info)}
+#settingModal .amh-design-panel input[type=file] {display:inline-block;max-width:100%;padding:0;margin:0 6px 6px 0;font:inherit;color:var(--muted)}
+#settingModal .amh-design-status {display:block;margin-top:4px;color:var(--muted)}
+#settingModal .amh-design-colors {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:5px 14px}
+#settingModal .amh-design-colors label {display:flex;align-items:center;gap:8px;margin:0;min-width:0;font:inherit}
+#settingModal .amh-design-colors input[type=color] {width:36px;height:28px;padding:2px;border:1px solid var(--line);background:var(--paper);cursor:pointer}
+#settingModal .amh-design-panel details {margin:12px 0}
+#settingModal .amh-design-panel summary {cursor:pointer;color:var(--info)}
+#settingModal .amh-design-panel details > label {margin:8px 0}
+@media(max-width:760px) {#settingModal .tabContainer .amh-design-tab {flex:1 0 auto;width:auto;padding:8px 6px;text-align:center;font-size:13px}}
+
+/* Both picker variants retain their original AMQ listeners and host permissions. */
+#lobbyPage :is(#lnSettingSongPoolContainer,#lnSettingCommunityQuizContainer) {
+  box-sizing:border-box;top:calc(100% + 4px);right:0;left:auto;transform:none;clip-path:none;
+  width:min(310px,calc(100vw - 20px));min-height:0;max-height:min(60vh,440px);overflow:auto;
+  background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:0;box-shadow:2px 2px 0 var(--shadow);
+  text-align:left;font:13px/1.4 var(--font);text-shadow:none;z-index:15;scrollbar-width:thin
+}
+#lobbyPage #lnSettingSongPoolContainer * {text-shadow:none;border-radius:0}
+#lobbyPage #lnSettingSongPoolTitle {padding:6px 9px;color:var(--on-accent);background:var(--accent);border-color:var(--line);font:700 14px/1.4 var(--font)}
+#lobbyPage #lnSettingSongPoolListTopContainer {border:0;cursor:auto}
+#lobbyPage :is(#lnSettingSongPoolListTopAddContainer,#lnSettingSongPoolListTopSuggestContainer,.lnSettingSongPoolOption) {
+  margin:6px;padding:4px 8px;min-height:28px;height:auto;background:var(--paper);color:var(--ink);
+  font:700 13px/1.4 var(--font);border:1px solid var(--line);text-align:center;cursor:pointer
+}
+#lobbyPage #lnSettingSongPoolListTopAddContainer.active,#lobbyPage #lnSettingSongPoolListTopSuggestContainer.active,
+#lobbyPage #lnSettingSongPoolListSelectorOptionContainer .selected {background:var(--tab);color:var(--tab-ink)}
+#lobbyPage #lnSettingSongPoolListSelectorContainerOuter {position:static;transform:none;clip-path:none;pointer-events:auto}
+#lobbyPage .lnSettingSongPoolListDropdownContainer {display:none;position:static;transform:none;transition:none;background:var(--paper);color:var(--ink);box-shadow:none;height:auto}
+#lobbyPage .lnSettingSongPoolListDropdownContainer.open {display:flex;flex-direction:column}
+#lobbyPage #lnSettingSongPoolListSelectorOptionContainer {display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line)}
+#lobbyPage .lnSettingSongPoolListSelectorOption {padding:6px 4px;text-align:center;font:700 13px var(--font);cursor:pointer}
+#lobbyPage .lnSettingSongPoolListSelectorOption::before {display:none}
+#lobbyPage :is(.lnSettingSongPoolListSelectorEntry,.lnSettingSongPoolListEntry) {gap:6px;padding:5px 8px;border-bottom:1px solid var(--line)}
+#lobbyPage :is(.lnSettingSongPoolListSelectorEntry,.lnSettingSongPoolListSelectorOption,.lnSettingSongPoolOption):hover {background:var(--hover)}
+#lobbyPage :is(.lnSettingSongPoolListSelectorEntryTextContainer,.lnSettingSongPoolListEntryText) {min-width:0}
+#lobbyPage :is(.lnSettingSongPoolListSelectorEntryPlayerName,.lnSettingSongPoolListSelectorEntryListName,.lnSettingSongPoolListEntryText) {font:700 13px/1.4 var(--font);height:auto;width:auto;overflow-wrap:anywhere}
+#lobbyPage :is(.lnSettingSongPoolListSelectorEntryListUsername,.lnSettingSongPoolListSelectorEmptyMessage,#lnSettingSongPoolListEmptyMessage) {color:var(--muted);font:12px/1.4 var(--font);opacity:1}
+#lobbyPage #lnSettingSongPoolListModeContainer,#lobbyPage #lnSettingSongPoolListTopContainer {flex-shrink:0}
+#lobbyPage #lnSettingSongPoolListMainContainer {min-height:35px;max-height:140px;background:var(--paper)}
+#lobbyPage .lnSettingSongPoolListEntry .filterEntryAdditionContainer {margin:0;width:20px;height:20px;line-height:18px;border:1px solid var(--line)}
+#lobbyPage :is(.lnSettingSongPoolInfoContainer,#lnSettingCommunityQuizContainerEmptyMessage) {padding:8px;font:14px/1.4 var(--font);text-align:center}
+#lobbyPage #lnSettingSongPoolClickToChange:not(.hide) {position:static;height:auto;padding:4px;opacity:1;background:var(--tab);color:var(--tab-ink)}
+#lobbyPage #lnSettingCommunityQuizContainer .cqsQuizEntry {width:100%;margin:0;background:var(--paper);border:0;border-radius:0}
+@media(max-width:760px) {
+  #lobbyPage .topMenuBar #lnSettingsButtonContainer {position:static}
+  #lobbyPage :is(#lnSettingSongPoolContainer,#lnSettingCommunityQuizContainer) {right:4px;width:min(310px,calc(100% - 8px))}
+}
+
+/* Shared native tab strips, menu entries and forms used by secondary windows. */
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow) .tabContainer > .tab::before {display:none}
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow) .tabContainer {
+  background:var(--paper);border-color:var(--line);min-width:0
+}
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow) .tabContainer > .tab {
+  background:var(--paper);color:var(--ink);text-shadow:none;transform:none;margin-inline:0;border-radius:0
+}
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow) .tabContainer > .tab.selected {background:var(--tab);color:var(--tab-ink)}
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow,.popover) :where(.form-control,.dropdown-toggle,.btn-default,.dropdown-menu,.list-group-item) {
+  background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:0;box-shadow:none;text-shadow:none;font-family:var(--font)
+}
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow,.popover) .dropdown-menu > li > a {background:var(--paper);color:var(--ink)}
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow,.popover) .dropdown-menu > li > a:is(:hover,:focus) {background:var(--hover)}
+:where(html:has(#amh-home)) :is(.modal,.floatingWindow,.customWindow,.popover) .dropdown-menu > li.active > a {background:var(--tab);color:var(--tab-ink)}
+:where(html:has(#amh-home)) .floatingWindow {background:var(--surface);border-radius:0;box-shadow:2px 2px 0 var(--shadow)}
+#lobbyPage #lnTeamMemberDropdownContainer {background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:0;box-shadow:2px 2px 0 var(--shadow);transition:none}
+#lobbyPage #lnTeamMemberDropdownHeader {padding:6px 8px;background:var(--tab);color:var(--tab-ink)}
+#lobbyPage #lnTeamMemberContainer.amh-member-picker:not(.amh-member-open) #lnTeamMemberDropdownContainer {visibility:hidden;pointer-events:none}
+#lobbyPage #lnTeamMemberContainer.amh-member-open #lnTeamMemberDropdownContainer {visibility:visible;pointer-events:auto;opacity:1;transform:none}
+#lobbyPage .lnTeamMemberDropdownEntry {position:relative;align-items:center;gap:5px;min-height:28px;padding:3px 6px}
+#lobbyPage .lnTeamMemberDropdownEntry:hover {background:var(--hover)}
+#lobbyPage .lnTeamMemberDropdownHostIcon {position:static;transform:none;width:auto;background:var(--accent);color:var(--on-accent)}
+#lobbyPage .lnTeamMemberDropdownEntryKick {padding:2px 5px;border:1px solid var(--line);background:var(--surface);opacity:1}
+html:has(#amh-home) .nexusMapWindow {background:var(--surface);border:1px solid var(--line);color:var(--ink);text-shadow:none;box-shadow:3px 3px 0 var(--shadow);font-family:var(--font);transition:none}
+html:has(#amh-home) .nexusMapWindow::before {display:none}
+.nexusMapWindow .ncwStandardInfoContainer {border:1px solid var(--line);background:var(--paper)}
+.nexusMapWindow .ncwStandardInfoContainerHeader {background:var(--tab);color:var(--tab-ink);border-bottom:1px solid var(--line)}
+.nexusMapWindow .nexusWindowButton {background:var(--accent);color:var(--on-accent);border:1px solid var(--line);box-shadow:none;font:700 16px/2 var(--font)}
+.nexusMapWindow .nexusWindowButton:hover {background:var(--tab);color:var(--tab-ink);box-shadow:none}
+.popoutMessage :is(.rankedPopoutTitle,.rankedPopoutPositionText,.rankedResultPopoutContent>h4,.rankedResultPopoutContent>h3) {font-family:var(--font);color:var(--ink);text-shadow:none}
+.popoutMessage .rankedResultPopoutContent>.rankedPoputRankGlow {display:none}
+:is(#storeWindow,#avatarWindow,#battleRoyalPage) .topMenuBar {background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+:is(#storeWindow,#avatarWindow,#battleRoyalPage) .topMenuBar :is(.topMenuBack,.topMenuButton) {
+  border:1px solid var(--line);border-radius:0;clip-path:none;color:var(--ink);background:var(--paper);box-shadow:none;text-shadow:none;transform:none
+}
+:is(#storeWindow,#avatarWindow,#battleRoyalPage) .topMenuBar .topMenuBack {margin:0;background:var(--accent);color:var(--on-accent)}
+:is(#storeWindow,#avatarWindow,#battleRoyalPage) .topMenuBar :is(.topMenuBack,.topMenuButton) > :is(div,h1,h3) {font:700 14px/1.4 var(--font);transform:none}
+html:has(#amh-home) #storeWindow {background:var(--paper)}
+#storeWindow :is(#swRightColumnTop,#swRightColumnBottom,#swRightColumnAvatarNameContainer,#swRightColumnBonusContainer) {background:var(--surface);color:var(--ink);border-color:var(--line)}
+#storeWindow :is(.swDecorationTypeSelectionButton,.swTicketOptionButton) {background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:none;text-shadow:none}
+#storeWindow .swDecorationTypeSelectionButton::before {display:none}
+#storeWindow :is(.swDecorationTypeSelectionButton,.swTicketOptionButton):hover {background:var(--hover)}
+#storeWindow :is(.swDecorationTypeSelectionButton.selected,.swTicketOptionButton.active) {background:var(--tab);color:var(--tab-ink)}
+#storeWindow .swTicketOptionButton>div {text-shadow:none}
+#battleRoyalPage :is(#brCollectionHeader,#brCollectedList,#brReturnToMapButton,#brTileSpectatorCountContainer) {background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:0;text-shadow:none}
+#battleRoyalPage #brCollectionHeader,#battleRoyalPage #brReturnToMapButton {background:var(--accent);color:var(--on-accent)}
+#battleRoyalPage #brCollectionContainer.lowSlotsCount :is(#brCollectionHeader,#brCollectedList) {background:var(--amh-paint-home-and-settings-793e49,#793e49);color:var(--amh-paint-home-and-settings-ffffff,white)}
+.nexusMapWindow .ncwHideWindow {background:var(--accent);color:var(--on-accent);box-shadow:none;border:1px solid var(--line);font-size:24px}
 `;
     document.head.append(style);
+    function createDesignPreferences() {
+    // This is a storage schema version. Keep it independent of userscript releases.
+    const key = "betteramq.design.v1";
+    const imageKey = key + ".background";
+    const palette = {"Home and settings": ["08090d", "182968", "191b22", "202222", "20232c", "206438", "226a40", "262933", "283d9a", "30383b", "313531", "333532", "343a4c", "3a4347", "40559d", "42985a", "435cae", "4d9969", "535652", "576065", "725513", "747680", "778787", "793e49", "795b00", "86d5a0", "97343b", "9d4915", "a32e3f", "a6b2b4", "bb434a", "c1ccff", "c2c2c6", "cccac1", "d1d4d4", "d7ddff", "d9dddf", "e4e9ea", "ecf1f0", "eed178", "efeee8", "f2f1ec", "ff929d", "ffa66c", "fffdf4", "fffef8", "ffffff"], "Browsers and windows": ["000000", "14191e", "194e36", "203a30", "216557", "245849", "285846", "285e47", "286764", "2b5943", "2e616e", "312c1d", "364e86", "372d48", "376137", "3c3324", "405283", "434e65", "477e69", "4c426f", "523570", "584470", "664717", "674288", "684878", "705820", "719cab", "725322", "735127", "755919", "765226", "773d46", "77541f", "775628", "793958", "794377", "803d4b", "819ddb", "843a34", "8493ad", "854723", "856bb3", "883f48", "9094bf", "a28ac8", "aa8143", "b1e2bd", "b9f2ff", "c0c0c0", "cd7f32", "d6efdf", "ddc7fc", "eae0fb", "f1d69c", "f5e6c7", "ffd700", "ffda65", "ffffff"], "Chat": ["829dfd"], "Lobby": ["191b22", "202222", "211b11", "245849", "262933", "285846", "335c6a", "405283", "435cae", "455269", "52876d", "54816c", "594173", "727581", "747680", "765226", "783b45", "a5616a", "e7bb65", "f2f1ec", "fffef8", "ffffff"], "Song library": ["226a40", "285846", "28634f", "305e6b", "394f81", "435065", "475165", "4d9969", "4f586e", "50516d", "51535a", "55558b", "604679", "665743", "70727a", "773d46", "77501c", "793f59", "795320", "855b25", "873b47", "ffffff"], "Quiz builder": ["843944", "8c88d6", "ffffff"], "Gameplay": ["101116", "191b22", "245849", "275744", "285c49", "314fa5", "454955", "594173", "71b48b", "765226", "793e49", "86a9e7", "88cd9f", "8eb7ff", "aa4056", "ac3458", "dfad54", "e3bd63", "e78e9e", "e88891", "f296ac", "ffffff"]};
+    const roles = {
+        paper:"Page background", surface:"Panels and windows", dock:"Chat dock",
+        accent:"Primary buttons and headers", "on-accent":"Primary button text",
+        tab:"Selected tabs", "tab-ink":"Selected tab text", hover:"Hover",
+        ink:"Text", muted:"Secondary text", info:"Links and information", line:"Borders", shadow:"Shadows"
+    };
+    const teamColors = ["2d4876","762d32","2d763d","522d76","76682d","2d7076","762d5a","45762d"];
+    const teamRole = id => /^team-[1-8]$/.test(id);
+    const paintId = (screen, rgb) => screen.toLowerCase().replaceAll(" ", "-") + "-" + rgb;
+    const allPaints = new Set(Object.entries(palette).flatMap(([screen, values]) => values.map(rgb => paintId(screen, rgb))));
+    const paintNames = {
+        "275744":"Correct answers", "793e49":"Incorrect answers",
+        "245849":"Opening tag", "594173":"Ending tag", "765226":"Insert tag",
+        "604679":"Ending tag", "795320":"Insert tag", "435065":"Year", "50516d":"Season",
+        "394f81":"TV", "793f59":"Movie", "305e6b":"OVA", "55558b":"ONA", "665743":"Special",
+        "cd7f32":"Bronze medal", "c0c0c0":"Silver medal", "ffd700":"Gold medal", "b9f2ff":"Diamond medal",
+        "725322":"Medium difficulty", "803d4b":"Hard difficulty", "ffffff":"White details", "000000":"Black details"
+    };
+    const isColor = value => /^#[0-9a-f]{6}$/i.test(value);
+    function read() {
+        try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; }
+    }
+    const stored = read();
+    let extendedBackground = stored.extendedBackground === true;
+    document.documentElement.classList.toggle("amh-custom-game-background", extendedBackground);
+    const hidden = new Set(Array.isArray(stored.hidden) ? stored.hidden : []);
+    const colors = new Map();
+    const root = document.documentElement.style;
+    let homeScreen, message, imageJob = 0;
+    function variable(id) {
+        return Object.hasOwn(roles, id) || teamRole(id) ? "--amh-design-" + id : "--amh-paint-" + id;
+    }
+    function setColor(id, value) {
+        if (value) {
+            colors.set(id, value);
+            root.setProperty(variable(id), value);
+        } else {
+            colors.delete(id);
+            root.removeProperty(variable(id));
+        }
+    }
+    for (const [id, value] of Object.entries(stored.colors || {})) {
+        if ((Object.hasOwn(roles, id) || teamRole(id) || allPaints.has(id)) && isColor(value)) setColor(id, value);
+    }
+    function save() {
+        try {
+            localStorage.setItem(key, JSON.stringify({hidden:[...hidden], colors:Object.fromEntries(colors), extendedBackground}));
+        } catch { if (message) message.textContent = "Storage is full or unavailable. These changes apply for this session."; }
+    }
+    function showBackground(data) {
+        const available = typeof data === "string" && /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(data);
+        document.documentElement.classList.toggle("amh-has-custom-background", available);
+        if (available) {
+            root.setProperty("--amh-home-image", 'url("' + data + '")');
+        } else root.removeProperty("--amh-home-image");
+    }
+    try { showBackground(localStorage.getItem(imageKey)); } catch { /* Storage can be disabled. */ }
+    async function changeBackground(file, status) {
+        const job = ++imageJob;
+        if (!file) return;
+        if (!["image/png","image/webp","image/jpeg"].includes(file.type)) {
+            status.textContent = "Choose a PNG, JPEG or WebP image.";
+            return;
+        }
+        const url = URL.createObjectURL(file);
+        try {
+            const img = new Image();
+            img.src = url;
+            await img.decode();
+            if (job !== imageJob) return;
+            const scale = Math.min(1, 2560 / Math.max(img.naturalWidth, img.naturalHeight));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            const data = canvas.toDataURL("image/webp", 0.86);
+            localStorage.setItem(imageKey, data);
+            showBackground(data);
+            status.textContent = "Background saved.";
+        } catch { status.textContent = "Couldn’t save this image. Try a smaller file or check browser storage."; }
+        finally { URL.revokeObjectURL(url); }
+    }
+    function controls() {
+        return [...homeScreen.querySelectorAll(".amh-btn[data-home-action]")].filter(b => b.dataset.homeAction !== "Settings");
+    }
+    function applyVisibility() {
+        for (const button of controls()) button.hidden = hidden.has(button.dataset.homeAction);
+    }
+    function element(tag, parent, text, cls) {
+        const node = document.createElement(tag);
+        if (text) node.textContent = text;
+        if (cls) node.className = cls;
+        if (tag === "button") node.type = "button";
+        parent.append(node);
+        return node;
+    }
+    function section(panel, title) {
+        const group = element("section", panel);
+        element("h3", group, title);
+        return group;
+    }
+    function render(panel) {
+        panel.replaceChildren();
+        const menu = section(panel, "Main screen buttons");
+        const actions = element("div", menu, "", "amh-design-options");
+        for (const item of controls()) {
+            const name = item.dataset.homeAction;
+            const toggle = element("button", actions, name);
+            toggle.setAttribute("aria-pressed", String(!hidden.has(name)));
+            toggle.onclick = () => {
+                if (hidden.has(name)) hidden.delete(name); else hidden.add(name);
+                toggle.setAttribute("aria-pressed", String(!hidden.has(name)));
+                applyVisibility();
+                save();
+            };
+        }
+        const backdrop = section(panel, "Main screen background");
+        const file = element("input", backdrop);
+        file.type = "file";
+        file.accept = "image/jpeg,image/png,image/webp";
+        file.setAttribute("aria-label", "Choose a background image");
+        const clear = element("button", backdrop, "Remove background");
+        const extend = element("label", backdrop, "", "amh-design-scope");
+        const check = element("input", extend);
+        check.type = "checkbox";
+        check.checked = extendedBackground;
+        extend.append(" Also use behind the lobby browser, lobby, library and gameplay");
+        check.onchange = () => {
+            extendedBackground = check.checked;
+            document.documentElement.classList.toggle("amh-custom-game-background", extendedBackground);
+            save();
+        };
+        const status = element("span", backdrop, "", "amh-design-status");
+        status.setAttribute("role", "status");
+        file.onchange = () => { changeBackground(file.files[0], status); file.value = ""; };
+        clear.onclick = () => {
+            ++imageJob;
+            try {
+                localStorage.removeItem(imageKey);
+                showBackground(null);
+                status.textContent = "Background removed.";
+            } catch { status.textContent = "Browser storage is unavailable."; }
+        };
+        const theme = section(panel, "Interface colours");
+        const modes = element("div", theme, "", "amh-design-options amh-design-modes");
+        for (const mode of homeScreen.querySelectorAll(".amh-picker [data-mode]")) {
+            const button = element("button", modes, mode.textContent);
+            button.setAttribute("aria-pressed", mode.getAttribute("aria-pressed"));
+            button.onclick = () => {
+                mode.click();
+                render(panel);
+                panel.querySelector(".amh-design-modes [aria-pressed=true]")?.focus();
+            };
+        }
+        const fields = element("div", theme, "", "amh-design-colors");
+        function picker(parent, id, label, fallback) {
+            const row = element("label", parent);
+            const input = element("input", row);
+            input.type = "color";
+            const current = colors.get(id) || fallback.trim();
+            input.value = /^#[a-f\d]{3}$/i.test(current) ? "#" + [...current.slice(1)].map(c => c+c).join("") : current;
+            element("span", row, label);
+            input.oninput = () => setColor(id, input.value);
+            input.onchange = () => { setColor(id, input.value); save(); };
+        }
+        const computed = getComputedStyle(homeScreen);
+        for (const [id, label] of Object.entries(roles)) picker(fields, id, label, computed.getPropertyValue("--" + id));
+        const advanced = element("details", theme);
+        element("summary", advanced, "Component colours");
+        const label = element("label", advanced, "Screen ");
+        const screen = element("select", label);
+        for (const name of Object.keys(palette)) element("option", screen, name);
+        element("option", screen, "Teams");
+        const swatches = element("div", advanced, "", "amh-design-colors");
+        function displaySwatches() {
+            swatches.replaceChildren();
+            if (screen.value === "Teams") {
+                teamColors.forEach((rgb,index) => picker(swatches, "team-" + (index+1), "Team " + (index+1), "#" + rgb));
+            } else {
+                for (const rgb of palette[screen.value]) picker(swatches, paintId(screen.value, rgb), paintNames[rgb] || "#" + rgb.toUpperCase(), "#" + rgb);
+            }
+        }
+        advanced.ontoggle = () => { if (advanced.open && !swatches.childElementCount) displaySwatches(); };
+        screen.onchange = displaySwatches;
+        const reset = element("button", theme, "Reset colours");
+        reset.onclick = () => {
+            for (const id of colors.keys()) setColor(id, null);
+            save();
+            render(panel);
+            panel.querySelector("section:last-of-type > button")?.focus();
+        };
+        message = element("span", panel);
+        message.setAttribute("role", "status");
+    }
+    return {
+        attachHome(node) { homeScreen = node; applyVisibility(); },
+        install(settings, nav, content) {
+            const tab = element("button", nav, "Design", "amh-design-tab");
+            const panel = element("div", content, "", "amh-settings-body amh-design-panel");
+            panel.id = "amh-design-panel";
+            panel.hidden = true;
+            tab.setAttribute("aria-controls", panel.id);
+            tab.setAttribute("aria-expanded", "false");
+            tab.onclick = () => {
+                if (!homeScreen) return;
+                settings.classList.add("amh-design-open");
+                tab.setAttribute("aria-expanded", "true");
+                panel.hidden = false;
+                render(panel);
+            };
+            nav.addEventListener("click", event => {
+                if (!event.target.closest(".tab")) return;
+                settings.classList.remove("amh-design-open");
+                panel.hidden = true;
+                tab.setAttribute("aria-expanded", "false");
+            }, true);
+        }
+    };
+}
+
+    const design = createDesignPreferences();
         // Native select popups are drawn by the OS in some browsers. Keep the form control
     // and its AMQ handlers, and draw the open list in the theme's own top-layer panel.
     (function installRetroPicker() {
@@ -5686,6 +6071,114 @@ html.amh-playing #quizPage .qpJamVoteCategoryVoteInner {border-radius:0;box-shad
         const build=editor.querySelector("#cqcBuildContainerInner");
         if (!build) return;
         const ruleNames={Order:"Order",SongCount:"Song count",GuessTime:"Guess time",SamplePoint:"Sample point",PlayBackSpeed:"Playback speed",GuessMode:"Guess mode"};
+        function addExactValues(source, slider, name) {
+            const wrapper=source.parentElement;
+            if (wrapper.querySelector(".amh-rule-values")) return;
+            const values=document.createElement("span");
+            values.className="amh-rule-values";
+            const range=Array.isArray(slider.getValue());
+            const inputs=(range ? ["Min","Max"] : [""]).map((end,index)=>{
+                const label=document.createElement("label");
+                if (end) {
+                    const caption=document.createElement("span");
+                    caption.textContent=end;
+                    label.append(caption);
+                }
+                const input=document.createElement("input");
+                input.type="number";
+                input.setAttribute("aria-label",end ? name+" "+end.toLowerCase() : name);
+                input.addEventListener("change",()=>commit(input,index));
+                input.addEventListener("blur",()=>commit(input,index));
+                input.addEventListener("keydown",event=>{
+                    if (event.key!=="Enter") return;
+                    event.preventDefault();event.stopPropagation();commit(input,index);
+                });
+                label.append(input);values.append(label);return input;
+            });
+            function sync() {
+                const current=slider.getValue();
+                const {min,max,step}=slider.options;
+                inputs.forEach((input,index)=>{
+                    input.min=range && index===1 ? current[0] : min;
+                    input.max=range && index===0 ? current[1] : max;
+                    input.step=step;
+                    input.value=range ? current[index] : current;
+                });
+            }
+            function commit(input,index) {
+                const current=slider.getValue();
+                const {min,max,step,ticks}=slider.options;
+                const typed=input.valueAsNumber;
+                if (Number.isFinite(typed)) {
+                    const lower=range && index===1 ? current[0] : min;
+                    const upper=range && index===0 ? current[1] : max;
+                    let value=Math.max(lower,Math.min(typed,upper));
+                    if (ticks?.length) {
+                        value=ticks.reduce((best,tick)=>Math.abs(tick-value)<Math.abs(best-value) ? tick : best);
+                    } else {
+                        value=Math.max(lower,Math.min(upper,min+Math.round((value-min)/step)*step));
+                    }
+                    if (value!==(range ? current[index] : current)) {
+                        const next=range ? current.slice() : value;
+                        if (range) next[index]=value;
+                        slider.setValue(next,true,true);
+                        // AMQ recalculates song-count limits on the final drag event.
+                        window.jQuery(source).trigger({type:"slideStop",value:slider.getValue()});
+                    }
+                }
+                sync();
+            }
+            wrapper.append(values);
+            sync();
+            // AMQ also sets slider values silently when a block's song limit changes.
+            new MutationObserver(sync).observe(source,{attributes:true,attributeFilter:["data-value"]});
+        }
+        const openPanels=":scope > .amh-rule-editor,:scope > .amh-rule-info";
+        function closeRulePanel(header) {
+            header.parentElement.querySelector(openPanels)?.dispatchEvent(new Event("amh-close-rule"));
+        }
+        function bindRuleInfo(button) {
+            const header=button.closest(".cqcRuleBlockHeader");
+            if (!header || button.hasAttribute("aria-expanded")) return;
+            button.setAttribute("aria-label","Rule block info");
+            button.setAttribute("aria-expanded","false");
+            button.setAttribute("role","button");
+            button.tabIndex=0;
+            button.addEventListener("click",()=>{
+                const wasOpen=button.getAttribute("aria-expanded")==="true";
+                closeRulePanel(header);
+                if (wasOpen) return;
+                const builder=typeof customQuizCreator!=="undefined" && customQuizCreator.builder;
+                const block=header.closest(".cqcRuleBlock");
+                const rule=Object.values(builder?.ruleBlockMap || {}).find(item=>item.$body[0]===block);
+                if (!rule) return;
+                const panel=document.createElement("dl");
+                panel.className="amh-rule-info";
+                panel.setAttribute("aria-label","Rule block info");
+                const fields=[["Available songs","number"],["Unique anime","number2"],["Unique songs","number3"]];
+                const values=fields.map(([label])=>{
+                    const row=document.createElement("div"), name=document.createElement("dt"), value=document.createElement("dd");
+                    name.textContent=label;row.append(name,value);panel.append(row);return value;
+                });
+                function update() {
+                    fields.forEach(([,key],i)=>{values[i].textContent=rule.infoPopoverData?.[key] ?? "—"});
+                }
+                const changes=new MutationObserver(update);
+                changes.observe(block.querySelector(".cqcRuleBlockContainer"),{subtree:true,childList:true,characterData:true,attributes:true});
+                block.addEventListener("click",update);
+                panel.addEventListener("amh-close-rule",()=>{
+                    changes.disconnect();block.removeEventListener("click",update);
+                    panel.remove();button.setAttribute("aria-expanded","false");
+                },{once:true});
+                update();header.after(panel);button.setAttribute("aria-expanded","true");
+            });
+            button.addEventListener("keydown",event=>{
+                if (event.key==="Escape") {closeRulePanel(header);return}
+                if (["Enter"," "].includes(event.key) && !button.matches("button")) {
+                    event.preventDefault();if (!event.repeat) button.click();
+                }
+            });
+        }
         function bindRuleControl(control) {
             const panel=control.querySelector(".cqcBlockRuleChangeContainer");
             const header=control.closest(".cqcRuleBlockHeader");
@@ -5707,13 +6200,18 @@ html.amh-playing #quizPage .qpJamVoteCategoryVoteInner {border-radius:0;box-shad
             control.addEventListener("click",event=>{
                 if (panel.contains(event.target)) return;
                 const wasOpen=panel.classList.contains("amh-rule-editor");
-                header.parentElement.querySelector(":scope > .amh-rule-editor")?.dispatchEvent(new Event("amh-close-rule"));
+                closeRulePanel(header);
                 if (wasOpen || !control.classList.contains("active")) return;
                 header.after(panel);
                 panel.classList.add("amh-rule-editor");
                 control.setAttribute("aria-expanded","true");
                 for (const slider of panel.querySelectorAll(".cqcBlockRuleChangeBaseSlider,.cqcBlockRuleChangeRandomSlider")) {
-                    window.jQuery(slider).data("slider")?.relayout?.();
+                    const widget=window.jQuery(slider).data("slider");
+                    if (!widget) continue;
+                    const row=slider.closest(".cqcBlockRuleChangeSliderContainer");
+                    const name=row?.firstElementChild?.textContent.trim() || label;
+                    addExactValues(slider,widget,name);
+                    widget.relayout();
                 }
             });
             control.addEventListener("keydown",event=>{
@@ -5775,6 +6273,8 @@ html.amh-playing #quizPage .qpJamVoteCategoryVoteInner {border-radius:0;box-shad
         const selector=".cqcBlockInnerContainer";
         const scan=element=>{
             if (element.nodeType!==1) return;
+            if (element.matches(".cqcRuleBlockInfo")) bindRuleInfo(element);
+            element.querySelectorAll(".cqcRuleBlockInfo").forEach(bindRuleInfo);
             if (element.matches(".cqcBlockRule")) bindRuleControl(element);
             element.querySelectorAll(".cqcBlockRule").forEach(bindRuleControl);
             if (element.matches(selector)) decorate(element);
@@ -8536,8 +9036,15 @@ setup();
         });
         const relevant = markers + ",#qpSongListButton,#listWindowBody,#elCustomListQuickAssignContainer";
         new MutationObserver(records => {
-            if (records.some(record => Array.from(record.addedNodes).some(node =>
-                node.nodeType === 1 && (node.matches(relevant) || node.querySelector(relevant))))) discover();
+            for (const record of records) {
+                if (!record.addedNodes.length || record.target.closest?.("#qpAnswerInputContainer")) continue;
+                for (const node of record.addedNodes) {
+                    if (node.nodeType === 1 && (node.matches(relevant) || (node.childElementCount && node.querySelector(relevant)))) {
+                        discover();
+                        return;
+                    }
+                }
+            }
         }).observe(byId("gameContainer") || document.body, {childList:true, subtree:true});
         window.addEventListener("resize", () => {
             for (const win of document.querySelectorAll(".amh-history-window")) {
@@ -10938,6 +11445,7 @@ function bindCustomLists(popup) {
             });
         }
         settings.classList.add("amh-settings-ready");
+        design.install(settings, nav, content);
     }
 
     function groupGameSettings(pane) {
@@ -11792,6 +12300,7 @@ function bindCustomLists(popup) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "amh-btn " + (mode ? "amh-mode" : "amh-link");
+        button.dataset.homeAction = label;
         const symbol = document.createElement("span");
         symbol.className = "amh-icon fa fa-" + icon;
         symbol.setAttribute("aria-hidden", "true");
@@ -11843,6 +12352,38 @@ function bindCustomLists(popup) {
         } else {
             quizOfTheSchedule.display();
         }
+    }
+
+    function showPatchNotes() {
+        // Give each published set of notes its own ID. Rebuilds keep the same ID.
+        const notesId = "1.0.2";
+        const changes = [
+            "Can select what buttons appear in the main menu.",
+            "You can now upload a custom background and customize interface colours.",
+            "Added a Log out button.",
+            "Fixed Rule Block sliders in Community Quiz Builder.",
+            "Clearing answers cancels pending dropdown processing. Holding Backspace pauses dropdown updates until the key is released.",
+        ];
+        const key = "betteramq.patchNotes.seen." + notesId;
+        try { if (localStorage.getItem(key)) return; } catch { /* Show once for this page. */ }
+
+        const dialog = document.createElement("dialog");
+        dialog.id = "amh-patch-notes";
+        dialog.setAttribute("aria-labelledby", "amh-patch-notes-title");
+        dialog.innerHTML = `<header><h2 id="amh-patch-notes-title">Patch notes</h2>
+          <button type="button" data-dismiss aria-label="Close patch notes">×</button></header>
+          <ul></ul><footer><button type="button" data-dismiss autofocus>Got it</button></footer>`;
+        const list = dialog.querySelector("ul");
+        for (const change of changes) {
+            const item = document.createElement("li");
+            item.textContent = change;
+            list.append(item);
+        }
+        for (const button of dialog.querySelectorAll("[data-dismiss]")) button.onclick = () => dialog.close();
+        dialog.addEventListener("close", () => dialog.remove(), {once:true});
+        home.append(dialog);
+        dialog.showModal();
+        try { localStorage.setItem(key, "1"); } catch { /* The current page has already shown the notes. */ }
     }
 
     function showDailyQuests() {
@@ -11906,6 +12447,7 @@ function bindCustomLists(popup) {
         ["Song library", "book", () => viewChanger.changeView("expandLibrary")],
         ["Leaderboard", "trophy", () => { setupLeaderboard(byId("leaderboardModal")); leaderboardModule.show(); }],
         ["Daily Quests", "tasks", showDailyQuests],
+        ["Log out", "sign-out", () => options.logout()],
     ]) addButton(tools, label, icon, action);
 
     profile.addEventListener("click", () => runAction(() => {
@@ -12064,6 +12606,7 @@ function bindCustomLists(popup) {
             home.hidden = false;
         } else {
             if (byId("amh-quests")?.open) byId("amh-quests").close();
+            if (byId("amh-patch-notes")?.open) byId("amh-patch-notes").close();
             home.hidden = true;
             showNotice();
         }
@@ -12621,7 +13164,44 @@ function bindCustomLists(popup) {
     }
     bindProfileEditor(byId("playerProfileLayer"));
 
-        // Adapted from ayyu's Auto Case and xdd's NGMC Guess Counter.
+        function bindAnswerAutocomplete(answerBar) {
+        if (!answerBar) return;
+        const widgetFor=input=>typeof autoCompleteController==="undefined" ? null :
+            autoCompleteController.awesomepleteInstances?.find(widget=>widget.input===input);
+        let paused=null;
+        function resume(search) {
+            if (!paused) return;
+            const {widget,minChars}=paused;
+            paused=null;
+            if (widget.minChars!==Infinity) return;
+            widget.minChars=minChars;
+            const input=widget.input;
+            if (search && input.value && !input.disabled && document.activeElement===input && widgetFor(input)===widget) widget.evaluate();
+        }
+        answerBar.addEventListener("keydown",event=>{
+            if (event.target.id!=="qpAnswerInput") return;
+            if (event.key!=="Backspace" || !event.repeat || event.isComposing) {resume(false);return}
+            const widget=widgetFor(event.target);
+            if (paused?.widget===widget || !widget || !Number.isFinite(widget.minChars) ||
+                typeof widget.hide!=="function" || typeof widget.evaluate!=="function") return;
+            resume(false);
+            paused={widget,minChars:widget.minChars};
+            // Keep native editing and undo running, but skip the title search for each repeat.
+            widget.minChars=Infinity;
+            widget.hide();
+        },true);
+        answerBar.addEventListener("input",event=>{
+            const input=event.target;
+            if (input.id!=="qpAnswerInput") return;
+            if (paused && (event.isComposing || event.inputType!=="deleteContentBackward" && event.inputType!=="deleteWordBackward")) resume(false);
+            if (!input.value && !event.isComposing && !paused) widgetFor(input)?.hide?.();
+        },true);
+        answerBar.addEventListener("keyup",event=>{if(event.key==="Backspace") resume(true)},true);
+        answerBar.addEventListener("focusout",()=>resume(false));
+        window.addEventListener("blur",()=>resume(false));
+    }
+
+    // Adapted from ayyu's Auto Case and xdd's NGMC Guess Counter.
     function setupQuizToolbarTools(page,bar,counter) {
         const modes=[["Lowercase","a",s=>s.toLowerCase()],["Uppercase","A",s=>s.toUpperCase()],
             ["Alternate case",null,s=>Array.from(s,(ch,i)=>i%2 ? ch.toUpperCase() : ch.toLowerCase()).join("")]];
@@ -13146,6 +13726,7 @@ function bindCustomLists(popup) {
         const counter=page.querySelector("#qpTotalSongCount");
         if (counter) new MutationObserver(refreshRules).observe(counter,{subtree:true,childList:true,characterData:true});
         const answerBar=page.querySelector("#qpAnswerInputContainer"), skip=answerBar?.querySelector("#qpInputSkipContainer");
+        bindAnswerAutocomplete(answerBar);
         if (skip) {
             const button=document.createElement("button");
             button.type="button";button.className="amh-play-skip";answerBar.prepend(button);
@@ -13372,7 +13953,8 @@ function bindCustomLists(popup) {
                     if (!header) {
                         header=document.createElement("div");header.className="amh-team-lives";
                         header.innerHTML='<strong></strong><span class="amh-hearts"></span>';header.firstChild.textContent=id ? "Team "+id : "No team";
-                        header.style.setProperty("--team-hue",String((218+(id-1)*137.508)%360));teamHeaders.set(id,header);
+                        header.style.setProperty("--team-hue",String((218+(id-1)*137.508)%360));
+                        header.style.setProperty("--team-stripe","var(--amh-design-team-"+id+",hsl(var(--team-hue) 48% 55%))");teamHeaders.set(id,header);
                     }
                     if (header.parentElement!==roster) roster.append(header);
                     place(header,headerRow,start,members.length,band.count);
@@ -13443,6 +14025,7 @@ function bindCustomLists(popup) {
                         badge.dataset.team=String(team);badge.textContent="T"+team;
                         badge.setAttribute("aria-label","Team "+team);
                         badge.style.setProperty("--team-hue",String((218+(team-1)*137.508)%360));
+                        badge.style.setProperty("--team-fill","var(--amh-design-team-"+team+",hsl(var(--team-hue) 45% 32%))");
                     }
                 } else if (badge.textContent) {delete badge.dataset.team;badge.textContent="";badge.removeAttribute("aria-label")}
             }
@@ -13694,6 +14277,56 @@ function bindCustomLists(popup) {
         const list = page.querySelector("#lobbyAvatarContainer");
         if (!list || page.querySelector(".amh-joined-sidebar")) return;
         bindLobbyChat(page);
+        const memberCount = page.querySelector("#lnTeamMemberCount");
+        const memberMenu = page.querySelector("#lnTeamMemberDropdownContainer");
+        const memberGroup = memberCount?.closest("#lnTeamMemberContainer");
+        if (memberGroup && memberMenu) {
+            memberGroup.classList.add("amh-member-picker");
+            memberCount.tabIndex = 0;
+            memberCount.setAttribute("role","button");
+            memberCount.setAttribute("aria-label","Team members");
+            memberCount.setAttribute("aria-controls",memberMenu.id);
+            const show = open => {
+                memberGroup.classList.toggle("amh-member-open",open);
+                memberCount.setAttribute("aria-expanded",String(open));
+            };
+            show(false);
+            memberGroup.addEventListener("click",event=>{
+                if (!memberMenu.contains(event.target)) show(!memberGroup.classList.contains("amh-member-open"));
+            });
+            memberGroup.addEventListener("keydown",event=>{
+                if (event.key === "Escape") { show(false); memberCount.focus(); }
+                if (event.target === memberCount && ["Enter"," "].includes(event.key)) {
+                    event.preventDefault(); if (!event.repeat) memberCount.click();
+                }
+            });
+            document.addEventListener("pointerdown",event=>{
+                if (memberGroup.classList.contains("amh-member-open") && !memberGroup.contains(event.target)) show(false);
+            });
+        }
+        const pool = page.querySelector("#lnSettingSongPoolContainer");
+        if (pool) {
+            const add = pool.querySelector("#lnSettingSongPoolListTopAddContainer");
+            if (add) {
+                const caption = add.querySelector(".lnSettingSongPoolListTopMainText") || add;
+                if (!caption.children.length) caption.textContent = "Add list";
+                else {
+                    const label = document.createElement("span");
+                    label.textContent = " Add list";
+                    caption.append(label);
+                }
+            }
+            for (const button of pool.querySelectorAll("#lnSettingSongPoolListTopAddContainer,#lnSettingSongPoolListTopSuggestContainer,.lnSettingSongPoolListSelectorOption")) {
+                if (button.matches("button,a[href]")) continue;
+                button.tabIndex = 0;
+                button.setAttribute("role","button");
+                button.addEventListener("keydown",event=>{
+                    if (event.target !== button || !["Enter"," "].includes(event.key)) return;
+                    event.preventDefault();
+                    if (!event.repeat) button.click();
+                });
+            }
+        }
         const toolbar=page.querySelector(".topMenuBar"), shuffle=page.querySelector("#lobbyShuffleTeamButton");
         if (toolbar && shuffle) {
             const action=shuffle.matches("button,a,[onclick]") ? shuffle : shuffle.querySelector("button,a,[onclick]") || shuffle;
@@ -13787,9 +14420,11 @@ function bindCustomLists(popup) {
                 if (/^[1-9]\d*$/.test(value)) {
                     node.dataset.team=value;
                     node.style.setProperty("--team-hue",String((218+(Number(value)-1)*137.508)%360));
+                    node.style.setProperty("--team-fill","var(--amh-design-team-"+value+",hsl(var(--team-hue) 45% 32%))");
                 } else {
                     delete node.dataset.team;
                     node.style.removeProperty("--team-hue");
+                    node.style.removeProperty("--team-fill");
                 }
             }
             const label=team.querySelector("h3");
@@ -13798,7 +14433,7 @@ function bindCustomLists(popup) {
                 paint(label);
                 if (label.dataset.team) slot.style.setProperty("--amh-team-order",label.dataset.team);
                 else slot.style.removeProperty("--amh-team-order");
-                team.style.setProperty("--team-bg",label.dataset.team ? "hsl("+label.style.getPropertyValue("--team-hue")+" 45% 32%)" : "var(--surface)");
+                team.style.setProperty("--team-bg",label.dataset.team ? "var(--amh-design-team-"+label.dataset.team+",hsl("+label.style.getPropertyValue("--team-hue")+" 45% 32%))" : "var(--surface)");
                 team.setAttribute("aria-label",label.dataset.team ? "Team "+label.dataset.team : "Choose team");
             };
             sync();
@@ -13938,6 +14573,7 @@ function bindCustomLists(popup) {
     // AMQ reuses one loader for navigation and login. Suppress it only for
     // the lifetime of a route change, leaving its original callbacks intact.
     let boundRouter;
+    let patchNotesChecked = false;
     function bindViewTransitions() {
         if (!loader || typeof viewChanger==="undefined" || boundRouter===viewChanger ||
             typeof viewChanger.changeView!=="function") return;
@@ -13971,6 +14607,10 @@ function bindCustomLists(popup) {
         returnButton.hidden = !ready || tutorial || !original;
         setActive(ready && !tutorial && !original);
         syncRoster();
+        if (active && !patchNotesChecked) {
+            patchNotesChecked = true;
+            showPatchNotes();
+        }
     }
 
     const originalMenu = addButton(tools, "Original Menu", "reply", () => {
@@ -13978,6 +14618,7 @@ function bindCustomLists(popup) {
         sync();
         returnButton.focus();
     });
+    design.attachHome(home);
     returnButton.addEventListener("click", () => {
         original = false;
         sync();

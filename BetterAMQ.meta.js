@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterAMQ
 // @namespace    https://github.com/arpia97/BetterAMQ
-// @version      1.0.1
+// @version      1.0.2
 // @homepageURL  https://github.com/arpia97/BetterAMQ
 // @updateURL    https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.meta.js
 // @downloadURL  https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.user.js
@@ -11,4 +11,4 @@
 // @run-at       document-idle
 // @grant        none
 // ==/UserScript==
-// Build SHA-256: eea4686a2670cff2a605f2935f3fc14fa0c9426388c3926f89801a5ff89c4a0b
+// Build SHA-256: f3e69cbed202af798e8e2ed21de37402e95b4a22d7e1430f6839076880740cdd
