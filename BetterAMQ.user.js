@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         BetterAMQ
 // @namespace    https://github.com/arpia97/BetterAMQ
-// @version      1.0.2
+// @version      1.0.3
 // @homepageURL  https://github.com/arpia97/BetterAMQ
 // @updateURL    https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.meta.js
 // @downloadURL  https://raw.githubusercontent.com/arpia97/BetterAMQ/main/BetterAMQ.user.js
@@ -953,7 +953,10 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 .amh-history-window .customCheckbox > label::after {display:none}
 .amh-history-window .customCheckbox:has(input:checked) > label::after {content:""; display:block; position:absolute; top:2px; left:5px; width:5px; height:9px; background:transparent; border:solid var(--on-accent); border-width:0 2px 2px 0; transform:rotate(45deg)}
 .amh-history-window .customCheckbox:focus-within {outline:2px solid var(--info); outline-offset:2px}
-#songHistoryInfoWindow .floatingWindowContent {overflow:auto; text-align:left; padding:10px}
+#songHistoryInfoWindow .floatingWindowContent {
+  flex:1 1 0; min-height:0; overflow-y:auto; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-gutter:stable; text-align:left; padding:10px;
+}
 #songHistoryInfoWindow .shiEntryContainer:not(:has(.shiEntry)) {display:none}
 #songHistoryInfoWindow :is(.amh-song-fields,.amh-player-answers) {padding:0 12px 8px; margin:0 0 10px; border:1px solid var(--line)}
 #songHistoryInfoWindow .amh-song-fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px}
@@ -991,7 +994,7 @@ html.amh-active .context-menu-list:has(> .cmSocialOnline) > .context-menu-hover 
 
 /* A saved AMQ size sets display:block on the inner window. The outer resizable
    frame owns the size and each tab scrolls inside the remaining space. */
-#songHistoryWindow.amh-history-window .floatingWindowInner {display:flex !important; flex-direction:column; width:100% !important; height:100% !important; min-height:0}
+:is(#songHistoryWindow,#songHistoryInfoWindow).amh-history-window .floatingWindowInner {display:flex !important; flex-direction:column; width:100% !important; height:100% !important; min-height:0}
 #songHistoryWindow .floatingWindowContent {flex:1 1 0; min-height:0; display:flex; flex-direction:column; overflow:auto}
 #songHistoryWindow :is(#shSongTableContainer,#shOptionContainer,.amh-session-pane) {flex:1 1 0; min-height:0; min-width:0; height:100%; max-height:100%; overflow:auto; overscroll-behavior:contain}
 #songHistoryWindow .tabContainer {flex-wrap:wrap}
@@ -2827,7 +2830,16 @@ html:has(#amqdlePage.amh-daily-overlay,#amqdlePage:not(.hide,.hidden,[hidden]) .
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr)); gap:12px; padding:10px; text-align:start;
 }
 #mhHostModal.amh-solo-full .amh-room-identity :is(#mhRoomNameInput,#mhPasswordInputContainer,#mhPasswordInput) {width:100%; margin:0}
+#mhHostModal.amh-solo-full .amh-room-identity :is(#mhRoomNameInput,#mhPasswordInput) {height:34px}
+#mhHostModal.amh-solo-full .amh-room-identity #mhPasswordInput {padding-inline-end:34px}
+#mhHostModal.amh-solo-full .amh-room-identity #mhPasswordInputShowHide {color:var(--muted); top:50%; right:8px; transform:translateY(-50%)}
 #mhHostModal.amh-solo-full .amh-room-identity .amh-solo-label {display:block; margin-bottom:4px; color:var(--muted)}
+#mhHostModal.amh-room-preview.amh-solo-full :is(.amh-room-identity-source,#mhRoomNameRow,#mhPrivateRoomContainer) {display:none !important}
+#mhHostModal.amh-room-preview .amh-room-preview-identity {border:1px solid var(--line); margin-bottom:10px}
+#mhHostModal.amh-room-preview .amh-room-value {
+  min-height:34px; padding:7px; border:1px solid var(--line); background:var(--paper); color:var(--ink);
+  font:13px/1.4 var(--font); overflow-wrap:anywhere;
+}
 #mhHostModal.amh-room-preview:not(.amh-solo-full) .modal-dialog {width:min(380px,calc(100% - 24px))}
 #mhHostModal.amh-room-preview #mhHostSettingContainer > .tabContainer > :not(.amh-solo-more),
 #mhHostModal.amh-room-preview #mhSwapModeButtonContainer,
@@ -4215,7 +4227,8 @@ html.amh-playing #quizPage #qpInfoHider::after {content:"Awaiting reveal";positi
 .amh-play-media > label,.amh-play-volume {
   display:grid;grid-template-columns:var(--media-label) minmax(0,1fr);align-items:center;gap:5px;margin:7px 0 0;font:inherit
 }
-.amh-play-volume {grid-template-columns:var(--media-label) minmax(0,1fr) 6.5ch}
+.amh-play-volume {grid-template-columns:var(--media-label) minmax(0,1fr) auto}
+.amh-play-media .amh-play-volume button {min-width:calc(6ch + 18px);white-space:nowrap}
 .amh-play-volume label {margin:0;font:inherit}
 .amh-play-media :is(select,button) {
   box-sizing:border-box;width:100%;min-width:0;height:28px;margin:0;padding:0 4px;border:1px solid var(--line);border-radius:0;
@@ -9248,6 +9261,18 @@ function drawHistoryGrid(palette, title, widths, values, fills) {
         toolbar.append(erigs);
         const rowModels = new WeakMap();
         const recordings = new WeakMap();
+        const gamesByRow = new WeakMap();
+        const nativeHistory = typeof songHistoryWindow !== "undefined" ? songHistoryWindow : null;
+        if (typeof nativeHistory?.addNewSong === "function") {
+            const addNewSong = nativeHistory.addNewSong;
+            nativeHistory.addNewSong = function (song, game) {
+                const result = addNewSong.apply(this, arguments);
+                const row = this.currentGameTab?.table?.rows.at(-1);
+                // AMQ moves these same row objects into Last Game when the quiz ends.
+                if (row && game) gamesByRow.set(row, this.gamesTab?.gameMap?.[game.quizId] ?? game);
+                return result;
+            };
+        }
         function mapRows() {
             if (typeof songHistoryWindow === "undefined") return;
             const history = songHistoryWindow;
@@ -9289,14 +9314,16 @@ function drawHistoryGrid(palette, title, widths, values, fills) {
         }
         exports.addEventListener("click", () => {
             mapRows();
-            const songs = activeRows().map(node => {
-                const model = rowModels.get(node);
-                if (!model) return null;
-                const recording = recordings.get(model);
-                return recording ? {...model.exportJsonObject, songList:recording} : model.exportJsonObject;
-            }).filter(Boolean);
-            if (!songs.length) return;
-            const url = URL.createObjectURL(new Blob([JSON.stringify(songs, null, 2)], {type:"application/json"}));
+            const rows = activeRows().map(node => rowModels.get(node)).filter(row => row?.exportJsonObject);
+            if (!rows.length) return;
+            const game = gamesByRow.get(rows[0]);
+            const roomName = game?.roomNameKey != null && typeof localizationHandler !== "undefined"
+                ? localizationHandler.translate(game.roomNameKey)
+                : game?.roomName ?? tabs.querySelector(".tab.selected")?.textContent.trim() ?? "Song History";
+            let startTime = game?.startTime;
+            if (typeof startTime === "string" && typeof moment === "function") startTime = moment.utc(startTime).local();
+            const payload = {roomName, startTime:startTime?.toString() ?? "", songs:rows.map(row => row.exportJsonObject)};
+            const url = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}));
             const link = document.createElement("a");
             link.href = url;
             link.download = "amq-song-history-" + new Date().toISOString().slice(0,10) + ".json";
@@ -9425,7 +9452,11 @@ function drawHistoryGrid(palette, title, widths, values, fills) {
     function arrangeSongInfo(win, recording) {
         const content = win.querySelector(".floatingWindowContent");
         if (!content) return;
+        content.scrollTop = 0;
         if (!content.querySelector(".amh-song-fields")) {
+            content.tabIndex = 0;
+            content.setAttribute("role","region");
+            content.setAttribute("aria-label","Song details");
             for (const [title, ids] of [
                 ["Track", ["shiName","shiType","shiArtist","shiComposer","shiArranger","shiSamplePoint","shiDifficulty"]],
                 ["Anime", ["shiAnimeEnglishTitle","shiAnimeRomajiTitle","shiAllWorkingTitles","shiAnimeType","shiSeasonInfo","shiVintage","shiAnimeRating","shiAnimePopularityRank","shiGenre","shiTags"]],
@@ -9536,8 +9567,14 @@ function drawHistoryGrid(palette, title, widths, values, fills) {
             dialog.style.setProperty("left", `calc(50% + ${x}px)`, "important");
             dialog.style.setProperty("top", `calc(50% + ${y}px)`, "important");
         }
-        function reset() {
+        function endDrag() {
+            if (!drag) return;
+            const {id} = drag;
             drag = null;
+            if (header.isConnected && header.hasPointerCapture(id)) header.releasePointerCapture(id);
+        }
+        function reset() {
+            endDrag();
             x = y = 0;
             dialog.style.removeProperty("left");
             dialog.style.removeProperty("top");
@@ -9550,19 +9587,32 @@ function drawHistoryGrid(palette, title, widths, values, fills) {
         header.addEventListener("pointerdown", event => {
             if (!event.isPrimary || event.button !== 0 || !canDrag() ||
                 event.target.closest("button,.close,input,select,a,[role=button],.tabContainer,#cqsCreatorButtonContainer,#cqsCloseButton,#qcInfoIcon")) return;
+            if (!header.isConnected) return;
+            // A popup can close or lose its pointer while a drag is starting.
+            try { header.setPointerCapture(event.pointerId); }
+            catch (error) {
+                if (error.name === "InvalidStateError" || error.name === "NotFoundError") return;
+                throw error;
+            }
+            if (!header.hasPointerCapture(event.pointerId)) return;
             drag = {id:event.pointerId, left:event.clientX - x, top:event.clientY - y};
-            header.setPointerCapture(event.pointerId);
             event.preventDefault();
         }, {signal});
         header.addEventListener("pointermove", event => {
-            if (drag?.id === event.pointerId) move(event.clientX - drag.left, event.clientY - drag.top);
+            if (drag?.id !== event.pointerId) return;
+            if (!event.buttons || !canDrag()) {endDrag();return;}
+            move(event.clientX - drag.left, event.clientY - drag.top);
         }, {signal});
-        header.addEventListener("lostpointercapture", () => {drag = null;}, {signal});
+        for (const type of ["pointerup","pointercancel","lostpointercapture"]) header.addEventListener(type, event => {
+            if (drag?.id === event.pointerId) endDrag();
+        }, {signal});
+        window.addEventListener("blur", endDrag, {signal});
         const clampPosition = () => {if ((x || y || getOrigin) && dialog.offsetWidth) move(x,y);};
         window.addEventListener("resize", clampPosition, {signal});
         const observer = new ResizeObserver(clampPosition);
         observer.observe(dialog);
         signal?.addEventListener("abort", () => {
+            endDrag();
             observer.disconnect();
             if (markHandle) header.classList.remove("amh-drag-handle");
         }, {once:true});
@@ -10313,14 +10363,16 @@ function bindCustomLists(popup) {
                 }
                 return;
             }
-            const joined = Boolean(typeof lobby !== "undefined" && lobby.inLobby && host?.matches(".hide,.hidden,[hidden]"));
+            const playing = typeof quiz !== "undefined" && quiz.inQuiz;
+            const joined = Boolean((playing || (typeof lobby !== "undefined" && lobby.inLobby)) &&
+                host?.matches(".hide,.hidden,[hidden]"));
             if (modal.matches(".eventMode,.quizBuilderMode") ||
                 !modal.getClientRects().length || !host || (!joined && host.matches(".hide,.hidden,[hidden]"))) {
                 close();
                 return;
             }
             const multiplayer = !modal.classList.contains("soloMode");
-            const readOnly = joined && !lobby.isHost;
+            const readOnly = joined && (Boolean(playing) || !lobby.isHost);
             if (session && (session.multiplayer !== multiplayer || session.joined !== joined || session.readOnly !== readOnly)) close();
             if (!session && window.jQuery(byId("mhGameMode")).data("slider")) {
                 session = createSoloEditor(modal, native, body, tools, multiplayer, joined, readOnly);
@@ -10370,6 +10422,13 @@ function bindCustomLists(popup) {
             data.append(tag);
         }
     }
+    function roomIdentityBlock(row) {
+        const block = row?.closest(".mhSettingContainer");
+        if (!block || block.matches("#mhModeSettings,#mhGeneralSettings,#mhQuizSettings,#mhAnimeSettings")) return null;
+        return Array.from(block.querySelectorAll("input,button,select,textarea,a,[role=button]")).every(node =>
+            node.closest("#mhRoomNameRow,#mhPrivateRoomContainer,#mhPasswordInputContainer")) ? block : null;
+    }
+
     function createLobbyPreview(modal, native, body, tools, tile) {
         const card = tile.$tile[0];
         const preview = document.createElement("section");
@@ -10377,6 +10436,14 @@ function bindCustomLists(popup) {
         const title = document.createElement("h3"), list = document.createElement("dl");
         preview.append(title,list);
         body.prepend(preview);
+        const roomBlock = roomIdentityBlock(native.querySelector("#mhRoomNameRow"));
+        roomBlock?.classList.add("amh-room-identity-source");
+        const identity = document.createElement("div");
+        identity.className = "amh-room-identity amh-room-preview-identity";
+        identity.innerHTML = '<div class="amh-solo-field"><span class="amh-solo-label">Lobby name</span><div class="amh-room-value"></div></div>' +
+            '<div class="amh-solo-field"><span class="amh-solo-label">Visibility</span><div class="amh-room-value"></div></div>';
+        const [roomName,visibility] = identity.querySelectorAll(".amh-room-value");
+        native.prepend(identity);
         const more = document.createElement("button");
         more.type = "button"; more.className = "amh-solo-more"; more.textContent = "All lobby settings";
         tools.append(more);
@@ -10388,7 +10455,9 @@ function bindCustomLists(popup) {
             const types = [["Opening","OP"],["Ending","ED"],["Insert","IN"]]
                 .filter(([key])=>card.querySelector(".rbrType"+key)?.classList.contains("rbrSelected"))
                 .map(([,label])=>label);
-            title.textContent = s.roomName || text(".rbrRoomName");
+            const name = s.roomName || text(".rbrRoomName") || "—";
+            title.textContent = roomName.textContent = name;
+            visibility.textContent = s.privateRoom ? "Private" : "Public";
             list.replaceChildren();
             for (const [label,value,key] of [
                 ["Mode",text(".rbrGameMode"),card.querySelector(".rbrGameMode")?.dataset.amhMode],["Host",tile.host],
@@ -10421,7 +10490,8 @@ function bindCustomLists(popup) {
         return {tile,dispose() {
             observer.disconnect();
             advanced?.dispose();
-            preview.remove(); more.remove();
+            roomBlock?.classList.remove("amh-room-identity-source");
+            identity.remove(); preview.remove(); more.remove();
             modal.classList.remove("amh-solo","amh-room-preview","amh-solo-full");
             if (advanced && quick) hostModal.changeView("quick");
         }};
@@ -10650,17 +10720,13 @@ function bindCustomLists(popup) {
                 target.addEventListener(type,guard,{capture:true,signal:lifetime.signal});
         }
         const roomRow = byId("mhRoomNameRow");
-        const roomBlock = roomRow?.closest(".mhSettingContainer");
-        const identityOnly=roomBlock && Array.from(roomBlock.querySelectorAll("input,button,select,textarea,a,[role=button]")).every(node =>
-            node.closest("#mhRoomNameRow,#mhPrivateRoomContainer,#mhPasswordInputContainer"));
-        if (!multiplayer && identityOnly) {
-            roomBlock.classList.add("amh-room-only");
-        }
+        const roomBlock = roomIdentityBlock(roomRow);
+        roomBlock?.classList.add(multiplayer ? "amh-room-identity-source" : "amh-room-only");
         if (multiplayer) {
             const lobby = section(0,"Lobby");
             lobbySection = lobby.parentElement;
             const name = byId("mhRoomNameInput"), password = byId("mhPasswordInput");
-            if (roomRow) identity = el("div",identityOnly ? roomBlock : roomRow,"amh-room-identity");
+            if (roomRow) identity = el("div",roomBlock || roomRow,"amh-room-identity");
             if (name) {
                 name.setAttribute("aria-label","Lobby name");
                 ports.push({node:name,box:field(lobby,"Lobby name"),fullBox:identity && field(identity,"Lobby name"),marker:document.createComment("lobby name")});
@@ -10888,7 +10954,7 @@ function bindCustomLists(popup) {
             if (multiplayer && !readOnly && byId("mhPasswordInputContainer")) byId("mhPasswordInputContainer").hidden = false;
             moveFilters(false);
             identity?.remove();
-            roomBlock?.classList.remove("amh-room-only");
+            roomBlock?.classList.remove("amh-room-only","amh-room-identity-source");
             advanced?.dispose();
             standard.remove(); more.remove(); editor.remove();
             modal.classList.remove("amh-solo","amh-solo-full");
@@ -10898,7 +10964,7 @@ function bindCustomLists(popup) {
     function buildAdvancedSolo(body, native, readOnly = false, algorithm = false) {
         const names = algorithm ? {mhGeneralSettings:"Song selection",mhQuizSettings:"Song filters",mhAnimeSettings:"Anime filters"} :
             {mhModeSettings:"Mode",mhGeneralSettings:"General",mhQuizSettings:"Quiz",mhAnimeSettings:"Anime"};
-        const sections = Array.from(native.querySelectorAll(".mhSettingContainer:not(.amh-room-only)"));
+        const sections = Array.from(native.querySelectorAll(".mhSettingContainer:not(.amh-room-only,.amh-room-identity-source)"));
         const swap = body.querySelector("#mhSwapModeButton");
         let switchButton;
         if (swap && !readOnly && !algorithm) {
@@ -10912,7 +10978,7 @@ function bindCustomLists(popup) {
         const collapsed = [];
         if (mode) {
             for (let el=mode.previousElementSibling;el;el=el.previousElementSibling) {
-                if (names[el.id] || el.matches("input,button,select,nav") || el.contains(swap)) continue;
+                if (names[el.id] || el.matches("input,button,select,nav,.amh-room-preview-identity") || el.contains(swap)) continue;
                 const visible = Array.from(el.querySelectorAll("input,button,select,[role=button],label,h2,h3,h4"))
                     .some(control=>control.getClientRects().length && !(body.closest(".soloMode") && control.closest("#mhRoomNameRow,.amh-room-only")));
                 if (!visible && !el.innerText?.trim()) {
@@ -12356,13 +12422,13 @@ function bindCustomLists(popup) {
 
     function showPatchNotes() {
         // Give each published set of notes its own ID. Rebuilds keep the same ID.
-        const notesId = "1.0.2";
+        const notesId = "1.0.3";
         const changes = [
-            "Can select what buttons appear in the main menu.",
-            "You can now upload a custom background and customize interface colours.",
-            "Added a Log out button.",
-            "Fixed Rule Block sliders in Community Quiz Builder.",
-            "Clearing answers cancels pending dropdown processing. Holding Backspace pauses dropdown updates until the key is released.",
+            "Small UI fixes",
+            "Song History now follows vanilla AMQ JSON format",
+            "Auto case submits on your first enter",
+            "Fixed pop-ups sometimes closing when dragged",
+            "Extra song info pop-ups now stay open between songs.",
         ];
         const key = "betteramq.patchNotes.seen." + notesId;
         try { if (localStorage.getItem(key)) return; } catch { /* Show once for this page. */ }
@@ -13164,10 +13230,13 @@ function bindCustomLists(popup) {
     }
     bindProfileEditor(byId("playerProfileLayer"));
 
-        function bindAnswerAutocomplete(answerBar) {
+        function getAnswerAutocomplete(input) {
+        if (typeof autoCompleteController === "undefined") return;
+        return autoCompleteController.awesomepleteInstances?.find(widget => widget.input === input);
+    }
+
+    function bindAnswerAutocomplete(answerBar) {
         if (!answerBar) return;
-        const widgetFor=input=>typeof autoCompleteController==="undefined" ? null :
-            autoCompleteController.awesomepleteInstances?.find(widget=>widget.input===input);
         let paused=null;
         function resume(search) {
             if (!paused) return;
@@ -13176,12 +13245,12 @@ function bindCustomLists(popup) {
             if (widget.minChars!==Infinity) return;
             widget.minChars=minChars;
             const input=widget.input;
-            if (search && input.value && !input.disabled && document.activeElement===input && widgetFor(input)===widget) widget.evaluate();
+            if (search && input.value && !input.disabled && document.activeElement===input && getAnswerAutocomplete(input)===widget) widget.evaluate();
         }
         answerBar.addEventListener("keydown",event=>{
             if (event.target.id!=="qpAnswerInput") return;
             if (event.key!=="Backspace" || !event.repeat || event.isComposing) {resume(false);return}
-            const widget=widgetFor(event.target);
+            const widget=getAnswerAutocomplete(event.target);
             if (paused?.widget===widget || !widget || !Number.isFinite(widget.minChars) ||
                 typeof widget.hide!=="function" || typeof widget.evaluate!=="function") return;
             resume(false);
@@ -13194,7 +13263,7 @@ function bindCustomLists(popup) {
             const input=event.target;
             if (input.id!=="qpAnswerInput") return;
             if (paused && (event.isComposing || event.inputType!=="deleteContentBackward" && event.inputType!=="deleteWordBackward")) resume(false);
-            if (!input.value && !event.isComposing && !paused) widgetFor(input)?.hide?.();
+            if (!input.value && !event.isComposing && !paused) getAnswerAutocomplete(input)?.hide?.();
         },true);
         answerBar.addEventListener("keyup",event=>{if(event.key==="Backspace") resume(true)},true);
         answerBar.addEventListener("focusout",()=>resume(false));
@@ -13225,6 +13294,19 @@ function bindCustomLists(popup) {
         const heart=bar.querySelector(".amh-toolbar-icon");
         heart.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21 3.7 13C-2.7 6.8 5.2-.9 11.3 4.9l.7.7.7-.7C18.8-.9 26.7 6.8 20.3 13Z"/></svg>';
         tools.append(heart,group);bar.append(tools);
+        page.addEventListener("keydown",event=>{
+            const input=event.target;
+            if (!transform || event.key!=="Enter" || event.repeat || event.defaultPrevented ||
+                event.isComposing || event.keyCode===229 || input.id!=="qpAnswerInput" || input.disabled) return;
+            const autocomplete=getAnswerAutocomplete(input);
+            const typing=typeof quiz!=="undefined" && quiz.answerInput?.typingInput;
+            if (!autocomplete?.opened || !autocomplete.selected || typeof typing?.submitAnswer!=="function") return;
+            // Awesomplete consumes Enter before AMQ's keypress handler sees it.
+            event.preventDefault();
+            autocomplete.select();
+            input.value=transform(input.value);
+            typing.submitAnswer(true);
+        },true);
         page.addEventListener("keypress",e=>{
             if (transform && e.key==="Enter" && !e.isComposing && e.target.id==="qpAnswerInput")
                 e.target.value=transform(e.target.value);
@@ -13349,11 +13431,57 @@ function bindCustomLists(popup) {
             if (!field.contains(e.target) || !field.closest(".amh-play-info")) return;
             const info=typeof quiz!=="undefined" && quiz.infoContainer;
             const selected=page.querySelector(".qpSongCreatorTitle.active")?.id;
-            const credit=info?.[roles[selected] || "artistInformation"];
-            if (!credit?.artistId && !credit?.groupId) {reset();return}
+            const current=info?.[roles[selected] || "artistInformation"];
+            if (!current?.artistId && !current?.groupId) {reset();return}
+            const {name,artistId,groupId}=current;
+            const credit={name,artistId,groupId};
             path.length=0;path.push(credit);openCredit(credit);
         });
         return reset;
+    }
+    function bindExtraSongInfo(page) {
+        const trigger=page.querySelector("#qpExtraSongInfo");
+        if (!trigger) return;
+        const hider=page.querySelector("#qpInfoHider");
+        window.jQuery?.(trigger)?.data("bs.popover")?.disable();
+        const panel=document.createElement("section");
+        panel.id="amh-extra-song-info";panel.className="amh-play-panel";panel.popover="manual";
+        panel.setAttribute("role","dialog");panel.setAttribute("aria-label","Extra song info");
+        panel.innerHTML='<header>Extra song info<button type="button" aria-label="Close extra song info">×</button></header><div></div>';
+        page.append(panel);
+        const body=panel.lastElementChild;
+        bindTitleDrag(panel,panel.firstElementChild,document.documentElement);
+        trigger.tabIndex=0;
+        trigger.setAttribute("role","button");trigger.setAttribute("aria-label","Extra song info");
+        trigger.setAttribute("aria-controls",panel.id);trigger.setAttribute("aria-expanded","false");
+        trigger.setAttribute("aria-haspopup","dialog");
+        const open=()=>panel.matches(":popover-open");
+        function close() {
+            if (open()) panel.hidePopover();
+            trigger.setAttribute("aria-expanded","false");
+        }
+        trigger.addEventListener("click",()=>{
+            if (open()) {close();return;}
+            body.textContent="Awaiting reveal";
+            if (!hider || hider.matches(".hide,.hidden,[hidden]")) {
+                const details=typeof quiz!=="undefined" && quiz.infoContainer?.$extraAnimeContent;
+                const nodes=details?.toArray?.();
+                if (nodes?.length) body.replaceChildren(...nodes.map(node=>node.cloneNode(true)));
+            }
+            panel.showPopover();
+            trigger.setAttribute("aria-expanded","true");
+        });
+        trigger.addEventListener("keydown",event=>{
+            if (!["Enter"," "].includes(event.key)) return;
+            event.preventDefault();
+            if (!event.repeat) trigger.click();
+        });
+        function dismiss() {close();trigger.focus({preventScroll:true});}
+        panel.querySelector("header button").onclick=dismiss;
+        panel.addEventListener("keydown",event=>{
+            if (event.key==="Escape") {event.stopPropagation();dismiss();}
+        });
+        return close;
     }
     function setupBossPanel(panel) {
         if (!panel || panel.classList.contains("amh-boss-panel")) return;
@@ -13473,7 +13601,8 @@ function bindCustomLists(popup) {
         roundTitle.addEventListener("keydown",e=>{if (e.key==="Enter" || e.key===" ") {e.preventDefault();roundTitle.click()}});
         bindTitleTip(roundTitle);
         const closeCredits=bindSongCreditDetails(page);
-        const resetTitles=()=>{aliases=[];closeTitleTip();closeCredits()};
+        const closeExtraSongInfo=bindExtraSongInfo(page);
+        const resetTitles=()=>{aliases=[];closeTitleTip()};
         if (typeof Listener==="function") {
             new Listener("play next song",resetTitles).bindListener();
             new Listener("answer results",({songInfo})=>{
@@ -14093,6 +14222,7 @@ function bindCustomLists(popup) {
                 } else {
                     if (counterTab.isConnected) undockCounter();
                     resetTitles();
+                    closeCredits();closeExtraSongInfo?.();
                     nativeTitleTip?.enable();nativeTitleTip=null;
                     for (const [node,home] of moved.splice(0).reverse()) home.replaceWith(node);
                     round.remove();
